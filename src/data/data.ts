@@ -29,6 +29,7 @@ export const frontEndSkills = [
   "Next.js",
   "Redux",
   "RTK Query",
+  "Nuxt",
   "Vue.js",
   "Pinia"
 ] as const
