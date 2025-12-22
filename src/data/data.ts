@@ -45,6 +45,8 @@ export const backEndSkills = [
   "mongoose",
   "sequelize",
   "REST API",
+  "PostgreSQL",
+  "Supabase",
 ] as const
 
 export const otherSkills = [
