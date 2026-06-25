@@ -10,7 +10,7 @@ import {
   links,
   linksIds,
   otherSkills,
-} from "@/data/data";
+} from "@/data";
 import Section from "../section/section";
 import { useTranslations } from "next-intl";
 

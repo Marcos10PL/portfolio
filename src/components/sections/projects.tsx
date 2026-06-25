@@ -3,7 +3,7 @@ import Section from "../section/section";
 import ProjectsCarousel from "../projects/projectsCarousel";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { links, linksIds } from "@/data/data";
+import { links, linksIds } from "@/data";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 

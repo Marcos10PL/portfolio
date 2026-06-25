@@ -1,6 +1,6 @@
 "use client";
 
-import { linksIds } from "@/data/data";
+import { linksIds } from "@/data";
 import { ArrowDownCircleIcon } from "@heroicons/react/24/solid";
 import { Link } from "react-scroll";
 

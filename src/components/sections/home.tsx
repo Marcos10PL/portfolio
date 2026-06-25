@@ -1,6 +1,6 @@
 // "use client";
 
-import { linksIds } from "@/data/data";
+import { linksIds } from "@/data";
 import NextLink from "../section/next-link";
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
         </div>
 
         <div className="text-[1rem] md:text-[1.5rem] lg:text-[2rem] xl:text-[2.5rem] font-bold space-y-1">
-          <p className="text-center text-indigo-400">Web development</p>
+          <p className="text-center text-indigo-400">Fullstack Developer</p>
         </div>
       </div>
 

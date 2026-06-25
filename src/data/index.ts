@@ -4,24 +4,27 @@ import {
   faProjectDiagram,
   faPhone,
   faUser,
-} from "@fortawesome/free-solid-svg-icons"
-import yourMoviesImage from "../images/your-movies.png"
-import moneyMateImage from "../images/money-mate.png"
-import weatherAppImage from "../images/weather-app.png"
-import websiteForTheCompanyImage from "../images/website-for-the-company.png"
-import gamesImage from "../images/games.png"
-import toDoListImage from "../images/to-do-list.png"
-import miniAppsImage from "../images/mini-apps.png"
-import projexHubImage from "../images/projex-hub.png"
-import { RepositoriesData } from "../types"
-import { faFacebook, faGithub } from "@fortawesome/free-brands-svg-icons"
+} from "@fortawesome/free-solid-svg-icons";
+import yourMoviesImage from "../images/your-movies.png";
+import moneyMateImage from "../images/money-mate.png";
+import weatherAppImage from "../images/weather-app.png";
+import gamesImage from "../images/games.png";
+import myMoneyImage from "../images/my-money.png";
+import planNodeImage from "../images/plan-node.png";
+import nextJobImage from "../images/next-job.png";
+import moneyMateV2Image from "../images/money-mate-v2.png";
+import ruletkaImage from "../images/ruletka.png";
+import hereIAmImage from "../images/here-i-am.png";
+
+import { RepositoriesData } from "../types";
+import { faFacebook, faGithub } from "@fortawesome/free-brands-svg-icons";
 
 export const frontEndSkills = [
   "HTML",
   "CSS",
   "SCSS",
   "Bootstrap",
-  "Tailwind",
+  "Tailwind CSS",
   "JavaScript",
   "jQuery",
   "TypeScript",
@@ -31,8 +34,8 @@ export const frontEndSkills = [
   "RTK Query",
   "Nuxt",
   "Vue.js",
-  "Pinia"
-] as const
+  "Pinia",
+] as const;
 
 export const backEndSkills = [
   "PHP",
@@ -48,7 +51,7 @@ export const backEndSkills = [
   "REST API",
   "PostgreSQL",
   "Supabase",
-] as const
+] as const;
 
 export const otherSkills = [
   "Java",
@@ -64,7 +67,7 @@ export const otherSkills = [
   "Docker",
   "pnpm",
   "npm",
-] as const
+] as const;
 
 export const links = {
   about: { to: "about", icon: faUser },
@@ -77,45 +80,53 @@ export const links = {
     to: "contact",
     icon: faEnvelope,
   },
-} as const
+} as const;
 
-export const linksArray = Object.values(links)
-export const linksIds = linksArray.map(link => link.to)
+export const linksArray = Object.values(links);
+export const linksIds = linksArray.map(link => link.to);
 
 export const repositories: RepositoriesData = {
+  PlanNode: {
+    name: "plan-node",
+    image: planNodeImage,
+  },
+  MyMoney: {
+    name: "my-money",
+    image: myMoneyImage,
+  },
   "your-movies": {
     name: "your-movies",
     image: yourMoviesImage,
+  },
+  NextJOB: {
+    name: "next-job",
+    image: nextJobImage,
   },
   MoneyMate: {
     name: "money-mate",
     image: moneyMateImage,
   },
-  "projex-hub": {
-    name: "projex-hub",
-    image: projexHubImage,
+  "MoneyMate-v2": {
+    name: "money-mate-v2",
+    image: moneyMateV2Image,
+  },
+  "here-i-am": {
+    name: "here-i-am",
+    image: hereIAmImage,
   },
   weatherApp: {
     name: "weather-app",
     image: weatherAppImage,
   },
-  "website-for-the-company": {
-    name: "website-for-the-company",
-    image: websiteForTheCompanyImage,
-  },
   games: {
     name: "games",
     image: gamesImage,
   },
-  "to-do-list": {
-    name: "to-do-list",
-    image: toDoListImage,
+  ruletka: {
+    name: "ruletka",
+    image: ruletkaImage,
   },
-  "mini-apps": {
-    name: "mini-apps",
-    image: miniAppsImage,
-  },
-}
+};
 
 export const ContactLinks = [
   {
@@ -134,4 +145,4 @@ export const ContactLinks = [
     url: "https://www.facebook.com/profile.php?id=100013527426866",
     icon: faFacebook,
   },
-]
+];

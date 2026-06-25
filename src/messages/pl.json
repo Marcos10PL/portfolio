@@ -6,39 +6,51 @@
     "contact": "Kontakt"
   },
   "sections": {
-    "aboutMe": "Aktualnie studiuję informatykę (III rok) na Uniwersytecie Śląskim w Katowicach. Moją specjalizacją jest web development. Swoją przygodę w pogramowaniu rozpocząłem w szkole technicznej w Oświęcimiu, którą ukończyłem z tytułem Technik Informatyk. Od tamtej pory doskonale swoje umiejętności w wielu technologiach, ale głównie specjalizuję się w tworzeniu różnych stron oraz aplikacji internetowych, które są responsywne i przyjazne dla użytkownika.",
+    "aboutMe": "Aktualnie studiuję informatykę (IV rok) na Uniwersytecie Śląskim w Katowicach. Moją specjalizacją jest web development. Swoją przygodę w pogramowaniu rozpocząłem w szkole technicznej w Oświęcimiu, którą ukończyłem z tytułem Technik Informatyk. Od tamtej pory doskonale swoje umiejętności w wielu technologiach, ale głównie specjalizuję się w tworzeniu różnych stron oraz aplikacji internetowych, które są responsywne i przyjazne dla użytkownika.",
     "projects": {
       "your-movies": {
         "name": "Your Movies",
-        "description": "Aplikacja służąca do wyszukiwania filmów i seriali. Pozwala sprawdzać informacje o tytułach i śledzić premiery kinowe. Możliwe jest np. obejrzenie traileru danego tytułu. Dane pochodzą z API TMDB."
+        "description": "Moja pierwsza aplikacja napisana w Next.js. Służy do wyszukiwania filmów i seriali. Pozwala sprawdzać informacje o tytułach i śledzić premiery kinowe. Komunikuje się z TMDB API."
       },
       "money-mate": {
         "name": "MoneyMate",
-        "description": "Aplikacja z autoryzacją ról - admin i user. Służy do zarządzania finansami. Umożliwia dodawanie przychodów i wydatków, a także ich filtrowanie i wyszukiwanie."
+        "description": "Aplikacja z autoryzacją. Służy do zarządzania finansami. Umożliwia dodawanie przychodów i wydatków, a także ich filtrowanie i wyszukiwanie. Napisana w Next.js z API stworzonym w Laravelu."
       },
-      "projex-hub": {
-        "name": "ProjexHUB",
-        "description": "Aplikacja z autoryzacją, umożliwia zarządzanie projektami - tworzenie, filtorwanie i wyszukiwanie. Do każdego projektu można dodać zadania i innych użytkowników."
+      "money-mate-v2": {
+        "name": "MoneyMate v2",
+        "description": "Druga wersja aplikacji MoneyMate z frontendem napisanym w Nuxt.js. Rozszrzeona o możliwość dodawania własnych kategorii oraz kont. Oparta na tym samym API w Laravelu."
       },
       "weather-app": {
         "name": "WeatherApp",
-        "description": "Interaktywna aplikacja pogodowa, która wyświetla 5-dniową prognozę pogody dla wybranego miasta. Zawiera animacje z GSAP. Korzysta z API OpenWeatherMap."
-      },
-      "website-for-the-company": {
-        "name": "Strona dla firmy",
-        "description": "Kompletny szablon strony internetowej dla przykładowej firmy z kilkoma podstronami. Strona stworzona z wykorzystaniem biblioteki Bootstrap. Zawiera animacje CSS."
+        "description": "Mój pierwszy projekt w Vue.js - aplikacja pogodowa, która wyświetla 5-dniową prognozę pogody dla wybranego miasta. Korzysta z GSAP. Komunikuje się z  OpenWeatherMap API."
       },
       "games": {
         "name": "Gry",
-        "description": "Strona z różnymi grami, zawiera Kółko i Krzyżyk, Memory, Wisielca oraz Papier - Kamień - Nożyce. Każda z gier posiada różne tryby."
-      },
-      "to-do-list": {
-        "name": "To-Do List",
-        "description": "Interaktywna lista to-do, którą można dowolnie zarządzać. Lista jest zapisywana na bieżąco w plikach cookies."
+        "description": "Strona z kilkoma grami, zawiera Kółko i Krzyżyk, Memory, Wisielca oraz Papier - Kamień - Nożyce. Każda z gier posiada różne tryby. Jeden z pierwszych projektów w React.js."
       },
       "mini-apps": {
         "name": "Mini aplikacje",
         "description": "Strona internetowa z zegarem, prognozą pogody i stoperem. Strona korzysta z prostego API umożliwiającego pobranie aktualnej pogody."
+      },
+      "my-money": {
+        "name": "MyMoney v1",
+        "description": "Najnowszy projekt - dashboard do zarządzania finansami dostosowany do własnych potrzeb. Całościowo napisany w Nuxt.js z API stworzonym przy użyciu Drizzle ORM i PostgreSQL."
+      },
+      "plan-node": {
+        "name": "PlanNode",
+        "description": "Praca inżynierska (wciąż rozwijana) - aplikacja do zarządzania projektami i zadaniami z systemem workspace'ów i zapraszania członków zespołu. Tworzona w Next.js z Supabase."
+      },
+      "next-job": {
+        "name": "NextJOB",
+        "description": "Portal z ofertami pracy — umożliwia przeglądanie, filtrowanie i zarządzanie ogłoszeniami oraz aplikowanie na wybrane pozycje. Wykorzystuje Spring Boot REST API oraz Nuxt.js."
+      },
+      "here-i-am": {
+        "name": "Here I Am",
+        "description": "Moblina aplikacja z algorytmem do wykrywania odgłosów klaskania - system wydaje alarm, który użytkownik może dodatkowo dostosować. Napisana w React Native w połączeniu z Expo."
+      },
+      "ruletka": {
+        "name": "Ruletka",
+        "description": "Klasyczna gra w ruletkę, gdzie wyniki są zapisywane lokalnie w przeglądarce. Korzysta z biblioteki 3D Three.js i HTML5 Canvas oraz animacji GSAP. Stworzona w TypeScript."
       },
       "moreOnMyGitHub": "Więcej na moim GitHubie"
     }

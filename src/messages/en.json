@@ -10,35 +10,43 @@
     "projects": {
       "your-movies": {
         "name": "Your Movies",
-        "description": "An application for searching movies and TV shows. It allows checking information about titles and tracking cinema premieres. For example, you can watch a trailer of a given title. The data comes from the TMDB API."
+        "description": "My first application written in Next.js. Used for searching movies and TV shows. Allows checking information about titles and tracking cinema premieres. Communicates with the TMDB API."
       },
       "money-mate": {
         "name": "MoneyMate",
-        "description": "An application with role-based authorization – admin and user. It is used for managing finances. It allows adding incomes and expenses, as well as filtering and searching them."
+        "description": "An application with authorization for managing finances. Allows adding incomes and expenses, as well as filtering and searching them. Written in Next.js with an API built in Laravel."
       },
-      "projex-hub": {
-        "name": "ProjexHUB",
-        "description": "An application with authorization that enables project management – creating, filtering, and searching. Each project can include tasks and other users."
+      "money-mate-v2": {
+        "name": "MoneyMate v2",
+        "description": "The second version of MoneyMate with a frontend written in Nuxt.js. Extended with the ability to add custom categories and accounts. Based on the same Laravel API."
       },
       "weather-app": {
         "name": "WeatherApp",
-        "description": "An interactive weather application that displays a 5-day forecast for a selected city. It includes GSAP animations and it uses the OpenWeatherMap API."
-      },
-      "website-for-the-company": {
-        "name": "Company Website",
-        "description": "A complete website template for a sample company with several subpages. The website was built with Bootstrap. It includes CSS animations."
+        "description": "My first Vue.js project - a weather app that displays a 5-day forecast for a selected city. Uses GSAP animations. Communicates with the OpenWeatherMap API."
       },
       "games": {
         "name": "Games",
-        "description": "A website with various games, including Tic Tac Toe, Memory, Hangman, and Rock–Paper–Scissors. Each game has different modes."
+        "description": "A website with several games including Tic Tac Toe, Memory, Hangman and Rock–Paper–Scissors. Each game has different modes. One of the first projects in React.js."
       },
-      "to-do-list": {
-        "name": "To-Do List",
-        "description": "An interactive to-do list that can be freely managed. The list is continuously saved in cookies."
+      "my-money": {
+        "name": "MyMoney v1",
+        "description": "Latest project - a personal finance dashboard tailored to individual needs. Fully written in Nuxt.js with an API built using Drizzle ORM and PostgreSQL."
       },
-      "mini-apps": {
-        "name": "Mini Apps",
-        "description": "A website with a clock, weather forecast, and stopwatch. The site uses a simple API to fetch the current weather."
+      "plan-node": {
+        "name": "PlanNode",
+        "description": "Engineering thesis (still in development) - a project and task management app with a workspace system and team member invitations. Built in Next.js with Supabase."
+      },
+      "next-job": {
+        "name": "NextJOB",
+        "description": "A job listings portal - browse, filter and manage job offers, and apply for selected positions. Uses Spring Boot REST API and Nuxt.js."
+      },
+      "here-i-am": {
+        "name": "Here I Am",
+        "description": "A mobile app with an algorithm for detecting clapping sounds - the system triggers an alarm that the user can customize. Written in React Native with Expo."
+      },
+      "ruletka": {
+        "name": "Roulette",
+        "description": "Classic roulette game with results saved locally in the browser. Uses the Three.js 3D library, HTML5 Canvas and GSAP animations. Built in TypeScript."
       },
       "moreOnMyGitHub": "More on my GitHub"
     }

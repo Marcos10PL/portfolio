@@ -1,37 +1,39 @@
-import { repositories } from "@/data/data";
-import { RepositoriesGithub, RepositoryData } from "@/types";
-import { getReadmeContent } from "../readme/action";
+import { repositories } from "@/data";
+import { RepositoriesGithub } from "@/types";
 
 export async function fetchRepositories(): Promise<RepositoriesGithub[]> {
-  const query = `user:Marcos10PL language:JavaScript language:TypeScript language:HTML language:Vue`;
-  const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=updated`;
+  const keys = Object.keys(repositories);
 
-  const res = await fetch(url);
+  const fragments = keys
+    .map(
+      key =>
+        `${key.replace(/[^a-zA-Z0-9]/g, "_")}: repository(owner: "Marcos10PL", name: "${key}") { id databaseId url homepageUrl }`,
+    )
+    .join("\n");
 
-  if (!res.ok)
-    throw new Error(`GitHub API error: ${res.status} ${res.statusText}`);
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `bearer ${process.env.GITHUB_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query: `{ ${fragments} }` }),
+  });
 
-  const data = await res.json();
+  const json = res.ok ? await res.json() : { data: {} };
+  const gqlData = json.data ?? {};
 
-  const orderedRepositories = await Promise.all(
-    Object.keys(repositories).map(async key => {
-      const repoData = repositories[key];
-      const apiRepo = data.items.find(
-        (item: RepositoryData) => item.name === key
-      );
+  return keys.map(key => {
+    const repoData = repositories[key];
+    const alias = key.replace(/[^a-zA-Z0-9]/g, "_");
+    const apiRepo = gqlData[alias] ?? null;
 
-      const readmeTech = await getReadmeContent(key);
-
-      return {
-        id: apiRepo?.id || repoData.name,
-        name: repoData.name,
-        html_url: apiRepo?.html_url,
-        homepage: apiRepo?.homepage,
-        image: repoData.image,
-        tech: readmeTech,
-      };
-    })
-  );
-
-  return orderedRepositories;
+    return {
+      id: apiRepo?.databaseId || repoData.name,
+      name: repoData.name,
+      html_url: apiRepo?.url,
+      homepage: apiRepo?.homepageUrl,
+      image: repoData.image,
+    };
+  });
 }

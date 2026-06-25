@@ -1,4 +1,4 @@
-import { links, linksIds } from "@/data/data";
+import { links, linksIds } from "@/data";
 import Section from "../section/section";
 import { useTranslations } from "next-intl";
 
