@@ -6,7 +6,29 @@
     "contact": "Contact"
   },
   "sections": {
-    "aboutMe": "I am currently studying computer science (3rd year) at the University of Silesia in Katowice. My specialization is web development. I started my adventure in programming at the technical school in Oświęcim, where I graduated with the title of IT Technician. Since then, I have been perfecting my skills in many technologies, but I mainly specialize in creating various websites and web applications that are responsive and user-friendly.",
+    "aboutMe": "Fullstack Developer and computer science student (4th year) with over a year of commercial experience. My passion is building web applications. I particularly enjoy working with Nuxt. Outside of work I also develop personal projects, currently focusing on my engineering thesis and a finance management app.",
+    "experience": {
+      "crococode": {
+        "company": "CrocoCode (remote)",
+        "period": "Oct 2025 - present",
+        "points": [
+          "Current job - specialization in Nuxt",
+          "Building an auction portal, marketplace, booking system, admin dashboards",
+          "Nuxt, TypeScript, Pinia, Nuxt UI, Tailwind CSS",
+          "Nitro, Drizzle ORM, PostgreSQL, Supabase, Resend, Vercel"
+        ]
+      },
+      "biznesport": {
+        "company": "BiznesPort (remote)",
+        "period": "May 2025 - Sep 2025",
+        "points": [
+          "3-month internship plus one month of employment",
+          "Development of a large social portal",
+          "Next.js, TypeScript, Redux Toolkit, RTK Query, Zod, Shadcn, Tailwind CSS",
+          "Node.js, Express, Sequelize, MySQL, REST API, Stripe"
+        ]
+      }
+    },
     "projects": {
       "your-movies": {
         "name": "Your Movies",

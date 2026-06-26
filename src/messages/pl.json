@@ -6,7 +6,29 @@
     "contact": "Kontakt"
   },
   "sections": {
-    "aboutMe": "Aktualnie studiuję informatykę (IV rok) na Uniwersytecie Śląskim w Katowicach. Moją specjalizacją jest web development. Swoją przygodę w pogramowaniu rozpocząłem w szkole technicznej w Oświęcimiu, którą ukończyłem z tytułem Technik Informatyk. Od tamtej pory doskonale swoje umiejętności w wielu technologiach, ale głównie specjalizuję się w tworzeniu różnych stron oraz aplikacji internetowych, które są responsywne i przyjazne dla użytkownika.",
+    "aboutMe": "Fullstack Developer i student informatyki (IV rok) z ponad rocznym doświadczeniem komercyjnym. Moją pasją jest tworzenie aplikacji webowych. Szczególnie cenię sobie pracę w Nuxt. Poza pracą zawodową rozwijam także własne projekty, aktualnie skupiając się na pracy inżynierskiej oraz aplikacji do zarządzania finansami.",
+    "experience": {
+      "crococode": {
+        "company": "CrocoCode (zdalnie)",
+        "period": "paź 2025 - obecnie",
+        "points": [
+          "Aktualna praca - specjalizacja Nuxt",
+          "Tworzenie portalu aukcyjnego, marketplace, systemu rezerwacji, dashboardów administracyjnych",
+          "Nuxt, TypeScript, Pinia, Nuxt UI, Tailwind CSS",
+          "Nitro, Drizzle ORM, PostgreSQL, Supabase, Resend, Vercel"
+        ]
+      },
+      "biznesport": {
+        "company": "BiznesPort (zdalnie)",
+        "period": "maj 2025 - wrz 2025",
+        "points": [
+          "3 miesięczny staż oraz jeden miesiąc pracy",
+          "Rozwój dużego portalu społecznościowego",
+          "Next.js, TypeScript, Redux Toolkit, RTK Query, Zod, Shadcn, Tailwind CSS",
+          "Node.js, Express, Sequelize, MySQL, REST API, Stripe"
+        ]
+      }
+    },
     "projects": {
       "your-movies": {
         "name": "Your Movies",
