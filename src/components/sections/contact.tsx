@@ -21,7 +21,7 @@ export default function Contact() {
               key={name}
               href={url}
               target={!isTelLink ? "_blank" : undefined}
-              className={`block ${isTelLink && "cursor-default"} hover:${!isTelLink ? "bg-indigo-950" : "none"} p-5 border border-indigo-400 rounded-lg transition-colors`}
+              className={`block ${isTelLink ? "cursor-default" : "hover:bg-indigo-950"} p-5 border border-indigo-400 rounded-lg transition-colors`}
             >
               <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={icon} width={20} />

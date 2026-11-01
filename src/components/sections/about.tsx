@@ -1,6 +1,8 @@
-import { links, linksIds, experienceKeys } from "@/data";
+import { links, linksIds, experienceKeys, experienceStacks } from "@/data";
 import Section from "../section/section";
 import { useTranslations } from "next-intl";
+
+const MOBILE_STACK_LIMIT = 6;
 
 export default function About() {
   const tNav = useTranslations("nav");
@@ -14,13 +16,12 @@ export default function About() {
       to={linksIds[1]}
     >
       <div className="mx-5 relative">
-        <p className="mb-4 max-w-3xl mx-auto px-3 py-1 text-base lg:text-lg">
+        <p className="mb-4 max-w-3xl mx-auto px-3 py-1 text-base lg:text-lg text-left md:text-justify">
           {tAbout("aboutMe")}
         </p>
 
         <div className="max-w-3xl mx-auto flex flex-col gap-3 px-3">
           {experienceKeys.map(key => {
-            const points = tAbout.raw(`experience.${key}.points`) as string[];
             return (
               <div
                 key={key}
@@ -34,17 +35,23 @@ export default function About() {
                     {tAbout(`experience.${key}.period`)}
                   </span>
                 </div>
-                <ul className="flex flex-col gap-0.5">
-                  {points.map((point, i) => (
-                    <li
-                      key={i}
-                      className="text-base lg:text-base flex gap-1.5 text-left items-center"
+                <p className="text-base text-left mb-3">
+                  {tAbout(`experience.${key}.description`)}
+                  <span className="hidden md:inline">
+                    {" "}
+                    {tAbout(`experience.${key}.details`)}
+                  </span>
+                </p>
+                <div className="flex flex-wrap gap-1.5 md:gap-2">
+                  {experienceStacks[key].map((tech, i) => (
+                    <span
+                      key={tech}
+                      className={`${i >= MOBILE_STACK_LIMIT ? "hidden md:inline" : ""} bg-slate-400/10 text-slate-300 text-sm px-2 py-0.5 rounded-md`}
                     >
-                      <span className="text-indigo-400 shrink-0 mt-0.5">▸</span>
-                      <span>{point}</span>
-                    </li>
+                      {tech}
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
             );
           })}

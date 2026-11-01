@@ -1,4 +1,5 @@
 import { CodeBracketIcon, LinkIcon } from "@heroicons/react/24/solid";
+import { useTranslations } from "next-intl";
 
 type HeaderProps = {
   name: string;
@@ -7,6 +8,8 @@ type HeaderProps = {
 };
 
 export default function Header({ name, html_url, homepage }: HeaderProps) {
+  const t = useTranslations("sections.projects");
+
   return (
     <div className="bg-indigo-400/10 rounded-lg p-2 mb-2">
       <h3 className="font-bold pb-3">{name}</h3>
@@ -14,12 +17,12 @@ export default function Header({ name, html_url, homepage }: HeaderProps) {
         {homepage && (
           <a href={homepage} target="_blank" className="hover:text-indigo-400">
             <LinkIcon className="w-5 h-5 " />
-            <p>strona</p>
+            <p>{t("website")}</p>
           </a>
         )}
         <a href={html_url} target="_blank" className="hover:text-indigo-400">
           <CodeBracketIcon className="w-5 h-5" />
-          <p>kod</p>
+          <p>{t("code")}</p>
         </a>
       </div>
     </div>

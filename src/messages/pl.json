@@ -1,32 +1,24 @@
 {
   "nav": {
     "about": "O mnie",
-    "skills": "Skills",
+    "skills": "Umiejętności",
     "projects": "Projekty",
     "contact": "Kontakt"
   },
   "sections": {
-    "aboutMe": "Fullstack Developer i student informatyki (IV rok) z ponad rocznym doświadczeniem komercyjnym. Moją pasją jest tworzenie aplikacji webowych. Szczególnie cenię sobie pracę w Nuxt. Poza pracą zawodową rozwijam także własne projekty, aktualnie skupiając się na pracy inżynierskiej oraz aplikacji do zarządzania finansami.",
+    "aboutMe": "Fullstack Developer i student informatyki (IV rok) z blisko półtorarocznym doświadczeniem komercyjnym. Buduję aplikacje webowe od interfejsu po backend i wdrożenie. Po godzinach rozwijam własne projekty, w tym pracę inżynierską.",
     "experience": {
       "crococode": {
         "company": "CrocoCode (zdalnie)",
         "period": "paź 2025 - obecnie",
-        "points": [
-          "Aktualna praca - specjalizacja Nuxt",
-          "Tworzenie portalu aukcyjnego, marketplace, systemu rezerwacji, dashboardów administracyjnych",
-          "Nuxt, TypeScript, Pinia, Nuxt UI, Tailwind CSS",
-          "Nitro, Drizzle ORM, PostgreSQL, Supabase, Resend, Vercel"
-        ]
+        "description": "Tworzenie portalu aukcyjnego, marketplace, systemu rezerwacji i paneli administracyjnych, od interfejsu po backend i wdrożenie.",
+        "details": "Integracje płatności (Stripe, imoje, Wise), kolejki zadań, role i uprawnienia."
       },
       "biznesport": {
         "company": "BiznesPort (zdalnie)",
         "period": "maj 2025 - wrz 2025",
-        "points": [
-          "3 miesięczny staż oraz jeden miesiąc pracy",
-          "Rozwój dużego portalu społecznościowego",
-          "Next.js, TypeScript, Redux Toolkit, RTK Query, Zod, Shadcn, Tailwind CSS",
-          "Node.js, Express, Sequelize, MySQL, REST API, Stripe"
-        ]
+        "description": "Rozwój dużego portalu społecznościowego: tworzenie komponentów interfejsu na podstawie projektów w Figmie, rozwój endpointów REST API i integracja płatności Stripe.",
+        "details": "3-miesięczny staż i miesiąc pracy. Współpraca zakończona rekomendacją CEO."
       }
     },
     "projects": {
@@ -34,13 +26,9 @@
         "name": "Your Movies",
         "description": "Moja pierwsza aplikacja napisana w Next.js. Służy do wyszukiwania filmów i seriali. Pozwala sprawdzać informacje o tytułach i śledzić premiery kinowe. Komunikuje się z TMDB API."
       },
-      "money-mate": {
-        "name": "MoneyMate",
-        "description": "Aplikacja z autoryzacją. Służy do zarządzania finansami. Umożliwia dodawanie przychodów i wydatków, a także ich filtrowanie i wyszukiwanie. Napisana w Next.js z API stworzonym w Laravelu."
-      },
       "money-mate-v2": {
         "name": "MoneyMate v2",
-        "description": "Druga wersja aplikacji MoneyMate z frontendem napisanym w Nuxt.js. Rozszrzeona o możliwość dodawania własnych kategorii oraz kont. Oparta na tym samym API w Laravelu."
+        "description": "Przepisana na Nuxt.js wersja aplikacji MoneyMate (pierwotnie napisana w Next.js). Rozszerzona o możliwość dodawania własnych kategorii oraz kont. Oparta o API w Laravelu."
       },
       "weather-app": {
         "name": "WeatherApp",
@@ -56,7 +44,11 @@
       },
       "my-money": {
         "name": "MyMoney v1",
-        "description": "Najnowszy projekt - dashboard do zarządzania finansami dostosowany do własnych potrzeb. Całościowo napisany w Nuxt.js z API stworzonym przy użyciu Drizzle ORM i PostgreSQL."
+        "description": "Dashboard do zarządzania finansami dostosowany do własnych potrzeb, stworzony w Nuxt.js z API opartym na Drizzle ORM i PostgreSQL. Własny serwer MCP pozwala dodawać transakcje z poziomu asystenta AI."
+      },
+      "roulette": {
+        "name": "Ruletka",
+        "description": "Gra w ruletkę z trójwymiarowym kołem, w wersji europejskiej i amerykańskiej. Lokalnie zapisuje statystyki sesji i historię rund oraz ma posiada różne tryby. Napisana w Vue.js z Three.js i GSAP."
       },
       "plan-node": {
         "name": "PlanNode",
@@ -68,14 +60,17 @@
       },
       "here-i-am": {
         "name": "Here I Am",
-        "description": "Moblina aplikacja z algorytmem do wykrywania odgłosów klaskania - system wydaje alarm, który użytkownik może dodatkowo dostosować. Napisana w React Native w połączeniu z Expo."
+        "description": "Mobilna aplikacja z algorytmem do wykrywania odgłosów klaskania - system wydaje alarm, który użytkownik może dodatkowo dostosować. Napisana w React Native w połączeniu z Expo."
       },
-      "ruletka": {
-        "name": "Ruletka",
-        "description": "Klasyczna gra w ruletkę, gdzie wyniki są zapisywane lokalnie w przeglądarce. Korzysta z biblioteki 3D Three.js i HTML5 Canvas oraz animacji GSAP. Stworzona w TypeScript."
-      },
+      "website": "strona",
+      "code": "kod",
       "moreOnMyGitHub": "Więcej na moim GitHubie"
     }
+  },
+  "skillsOther": "Inne",
+  "meta": {
+    "title": "Marek Kramarczyk - Fullstack Developer",
+    "description": "Marek Kramarczyk - Fullstack Developer. Doświadczenie, umiejętności, projekty i kontakt."
   },
   "footer": "Wszelkie prawa zastrzeżone"
 }

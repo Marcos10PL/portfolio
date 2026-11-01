@@ -22,7 +22,7 @@ type SkillsHeaderProps = {
 
 export default function Skills({ color, skills }: SkillsProps) {
   return skills.map((skill, index) => (
-    <div key={index} className={`${colorVariants[color]} px-2 py-1 rounded-lg`}>
+    <div key={index} className={`${colorVariants[color]} px-1.5 py-0.5 text-sm md:text-lg md:px-2 md:py-1 rounded-lg`}>
       {skill}
     </div>
   ));

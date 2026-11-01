@@ -28,7 +28,7 @@ export default function Project({ project }: ProjectProps) {
         {image && (
           <Image
             src={image}
-            alt={name}
+            alt={t(`${name}.name`)}
             className="rounded-lg mb-2 w-full md:cursor-pointer pointer-events-none md:pointer-events-auto"
             sizes="100%"
             onClick={() => setIsModalOpen(true)}

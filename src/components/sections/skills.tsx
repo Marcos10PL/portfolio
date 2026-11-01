@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 
 export default function SkillsSection() {
   const t = useTranslations("nav");
+  const tRoot = useTranslations();
 
   return (
     <Section
@@ -32,10 +33,10 @@ export default function SkillsSection() {
             title="Backend"
             color="indigo-300"
           />
-          <SkillsHeader icon={faCodeFork} title="Inne" color="green-300" />
+          <SkillsHeader icon={faCodeFork} title={tRoot("skillsOther")} color="green-300" />
         </div>
 
-        <div className="flex flex-wrap gap-3 justify-center">
+        <div className="flex flex-wrap gap-1.5 md:gap-3 justify-center">
           <Skills skills={frontEndSkills} color="orange-300" />
           <Skills skills={backEndSkills} color="indigo-300" />
           <Skills skills={otherSkills} color="green-300" />

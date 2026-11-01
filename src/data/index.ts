@@ -6,15 +6,12 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import yourMoviesImage from "../images/your-movies.png";
-import moneyMateImage from "../images/money-mate.png";
-import weatherAppImage from "../images/weather-app.png";
-import gamesImage from "../images/games.png";
 import myMoneyImage from "../images/my-money.png";
 import planNodeImage from "../images/plan-node.png";
 import nextJobImage from "../images/next-job.png";
 import moneyMateV2Image from "../images/money-mate-v2.png";
-import ruletkaImage from "../images/ruletka.png";
 import hereIAmImage from "../images/here-i-am.png";
+import rouletteImage from "../images/roulette.png";
 
 import { RepositoriesData } from "../types";
 import { faFacebook, faGithub } from "@fortawesome/free-brands-svg-icons";
@@ -24,57 +21,99 @@ export const frontEndSkills = [
   "Nuxt",
   "Vue.js",
   "Pinia",
+  "Astro",
   "Next.js",
   "React.js",
-  "Redux",
+  "Redux Toolkit",
   "RTK Query",
   "Tailwind CSS",
   "SCSS",
   "Nuxt UI",
-  "Shadcn",
+  "shadcn/ui",
   "Bootstrap",
   "HTML/CSS",
+  "Vite",
 ] as const;
 
 export const backEndSkills = [
-  "Supabase",
   "Node.js",
+  "Nest.js",
   "Express.js",
-  "Drizzle ORM",
-  "Prisma",
-  "Laravel",
   "PHP",
+  "Laravel",
+  "REST API",
+  "JWT",
+  "WebSockets",
+  "Swagger",
+  "Zod",
+  "BullMQ",
   "PostgreSQL",
   "MySQL",
-  "Oracle",
   "MongoDB",
-  "WebSockets",
-  "REST API",
+  "Oracle",
+  "Redis",
+  "Supabase",
+  "Drizzle ORM",
+  "Prisma",
+  "Sequelize",
 ] as const;
 
 export const otherSkills = [
-  "Zod",
-  "Axios",
-  "i18n",
-  "GSAP",
-  "ESlint",
-  "Prettier",
-  "Vercel",
-  "Resend",
-  "Claude Code",
   "Git",
+  "Linux",
+  "Docker",
+  "Vercel",
+  "Sentry",
+  "Jest",
+  "Vitest",
+  "Playwright",
   "Postman",
   "Figma",
-  "Vite",
-  "Docker",
-  "ClickUp",
   "Jira",
+  "ClickUp",
+  "Stripe",
+  "i18n",
+  "GSAP",
+  "Resend",
+  "Claude Code",
+  "MCP",
   "React Native",
-  "C++",
   "Java",
+  "C++",
 ] as const;
 
 export const experienceKeys = ["crococode", "biznesport"] as const;
+
+export const experienceStacks: Record<
+  (typeof experienceKeys)[number],
+  readonly string[]
+> = {
+  crococode: [
+    "Nuxt",
+    "Vue.js",
+    "TypeScript",
+    "Nest.js",
+    "Node.js",
+    "PostgreSQL",
+    "Supabase",
+    "Drizzle ORM",
+    "Redis",
+    "BullMQ",
+    "Tailwind CSS",
+    "Docker",
+  ],
+  biznesport: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Redux Toolkit",
+    "Node.js",
+    "Express",
+    "MySQL",
+    "Sequelize",
+    "Stripe",
+  ],
+};
 
 export const links = {
   about: { to: "about", icon: faUser },
@@ -101,6 +140,10 @@ export const repositories: RepositoriesData = {
     name: "my-money",
     image: myMoneyImage,
   },
+  roulette: {
+    name: "roulette",
+    image: rouletteImage,
+  },
   "your-movies": {
     name: "your-movies",
     image: yourMoviesImage,
@@ -108,10 +151,6 @@ export const repositories: RepositoriesData = {
   NextJOB: {
     name: "next-job",
     image: nextJobImage,
-  },
-  MoneyMate: {
-    name: "money-mate",
-    image: moneyMateImage,
   },
   "MoneyMate-v2": {
     name: "money-mate-v2",
@@ -121,24 +160,12 @@ export const repositories: RepositoriesData = {
     name: "here-i-am",
     image: hereIAmImage,
   },
-  weatherApp: {
-    name: "weather-app",
-    image: weatherAppImage,
-  },
-  games: {
-    name: "games",
-    image: gamesImage,
-  },
-  ruletka: {
-    name: "ruletka",
-    image: ruletkaImage,
-  },
 };
 
 export const ContactLinks = [
   {
     name: "marek.krama@gmail.com",
-    url: "mailto:marek:krama@gmail.com",
+    url: "mailto:marek.krama@gmail.com",
     icon: faEnvelope,
   },
   {
@@ -148,7 +175,7 @@ export const ContactLinks = [
   },
   { name: "GitHub", url: "https://github.com/Marcos10PL", icon: faGithub },
   {
-    name: "facebook",
+    name: "Facebook",
     url: "https://www.facebook.com/profile.php?id=100013527426866",
     icon: faFacebook,
   },

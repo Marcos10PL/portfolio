@@ -6,37 +6,25 @@
     "contact": "Contact"
   },
   "sections": {
-    "aboutMe": "Fullstack Developer and computer science student (4th year) with over a year of commercial experience. My passion is building web applications. I particularly enjoy working with Nuxt. Outside of work I also develop personal projects, currently focusing on my engineering thesis and a finance management app.",
+    "aboutMe": "Fullstack Developer and computer science student (4th year) with almost a year and a half of commercial experience. I build web applications from the interface to the backend and deployment. After hours I develop my own projects, including my engineering thesis.",
     "experience": {
       "crococode": {
         "company": "CrocoCode (remote)",
         "period": "Oct 2025 - present",
-        "points": [
-          "Current job - specialization in Nuxt",
-          "Building an auction portal, marketplace, booking system, admin dashboards",
-          "Nuxt, TypeScript, Pinia, Nuxt UI, Tailwind CSS",
-          "Nitro, Drizzle ORM, PostgreSQL, Supabase, Resend, Vercel"
-        ]
+        "description": "Building an auction portal, marketplace, booking system and admin dashboards, from the interface to the backend and deployment.",
+        "details": "Payment integrations (Stripe, imoje, Wise), job queues, roles and permissions."
       },
       "biznesport": {
         "company": "BiznesPort (remote)",
         "period": "May 2025 - Sep 2025",
-        "points": [
-          "3-month internship plus one month of employment",
-          "Development of a large social portal",
-          "Next.js, TypeScript, Redux Toolkit, RTK Query, Zod, Shadcn, Tailwind CSS",
-          "Node.js, Express, Sequelize, MySQL, REST API, Stripe"
-        ]
+        "description": "Development of a large social portal: building UI components based on Figma designs, developing REST API endpoints and integrating Stripe payments.",
+        "details": "3-month internship and one month of employment. The collaboration ended with a recommendation from the CEO."
       }
     },
     "projects": {
       "your-movies": {
         "name": "Your Movies",
         "description": "My first application written in Next.js. Used for searching movies and TV shows. Allows checking information about titles and tracking cinema premieres. Communicates with the TMDB API."
-      },
-      "money-mate": {
-        "name": "MoneyMate",
-        "description": "An application with authorization for managing finances. Allows adding incomes and expenses, as well as filtering and searching them. Written in Next.js with an API built in Laravel."
       },
       "money-mate-v2": {
         "name": "MoneyMate v2",
@@ -52,7 +40,11 @@
       },
       "my-money": {
         "name": "MyMoney v1",
-        "description": "Latest project - a personal finance dashboard tailored to individual needs. Fully written in Nuxt.js with an API built using Drizzle ORM and PostgreSQL."
+        "description": "A finance management dashboard in Nuxt.js with an API built on Drizzle ORM and PostgreSQL. Its own MCP server lets you add transactions from an AI assistant."
+      },
+      "roulette": {
+        "name": "Roulette",
+        "description": "A roulette game with a three-dimensional wheel, available in European and American versions. Session statistics and round history are saved locally, and the game offers different modes. Built with Vue.js, Three.js and GSAP."
       },
       "plan-node": {
         "name": "PlanNode",
@@ -66,12 +58,15 @@
         "name": "Here I Am",
         "description": "A mobile app with an algorithm for detecting clapping sounds - the system triggers an alarm that the user can customize. Written in React Native with Expo."
       },
-      "ruletka": {
-        "name": "Roulette",
-        "description": "Classic roulette game with results saved locally in the browser. Uses the Three.js 3D library, HTML5 Canvas and GSAP animations. Built in TypeScript."
-      },
+      "website": "website",
+      "code": "code",
       "moreOnMyGitHub": "More on my GitHub"
     }
+  },
+  "skillsOther": "Other",
+  "meta": {
+    "title": "Marek Kramarczyk - Fullstack Developer",
+    "description": "Marek Kramarczyk - Fullstack Developer. Experience, skills, projects and contact."
   },
   "footer": "All rights reserved"
 }

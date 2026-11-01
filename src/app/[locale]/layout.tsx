@@ -5,19 +5,35 @@ import { Roboto_Slab } from "next/font/google";
 import Footer from "@/components/footer";
 import ButtonTop from "@/components/button-top";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import SwitchLanguage from "@/components/switch-language";
 
 const robotoSlab = Roboto_Slab({
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: ["400", "700"],
 });
 
-export const metadata: Metadata = {
-  title: "Marek Kramarczyk",
-  description: "Strona portfolio - Marek Kramarczyk",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      type: "website",
+      locale: locale === "pl" ? "pl_PL" : "en_US",
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -32,7 +48,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="pl">
+    <html lang={locale}>
       <body
         className={`${robotoSlab.className} bg-[url("../style/bg.png")] bg-cover bg-center bg-fixed text-slate-300`}
       >
