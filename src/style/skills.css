@@ -1,0 +1,166 @@
+.skills {
+  overflow-x: clip;
+}
+
+.skills-groups {
+  display: grid;
+  gap: clamp(34px, 6.4vh, 72px);
+  margin-top: clamp(36px, 5vh, 54px);
+}
+
+.skill-group {
+  --from: 90deg;
+  display: flex;
+  gap: 14px;
+}
+
+/* Środkowa grupa (Backend) jest lustrzana i zaczyna się z prawej */
+.skill-group:nth-child(2) {
+  --from: 270deg;
+  flex-direction: row-reverse;
+}
+
+.skill-group h3 {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 84px;
+  padding: 4px 3px;
+  color: transparent;
+  background: linear-gradient(var(--from), var(--ink) 35%, var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-size: 46px;
+  line-height: 1;
+}
+
+/* --bend: o ile piksela orbita opada na końcach. Czyta to też skill-orbit.tsx. */
+.skill-orbit {
+  --bend: 52px;
+  position: relative;
+  flex: 1;
+}
+
+.skill-orbit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skill-orbit > svg path {
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.skill-belt {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  mask: linear-gradient(90deg, #0000, #000 12% 88%, #0000);
+}
+
+.skill-belt::-webkit-scrollbar {
+  display: none;
+}
+
+.skill-belt:active {
+  cursor: grabbing;
+}
+
+.skill-belt ul {
+  flex: none;
+  display: flex;
+  padding: 28px 0 calc(var(--bend) + 6px);
+}
+
+.skill {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  width: 168px;
+  color: color-mix(in oklab, var(--accent) 34%, #fff);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  transform-origin: 50% 31px;
+  will-change: transform;
+}
+
+.skill svg {
+  width: 62px;
+  height: 62px;
+  padding: 15px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--disc);
+  color: color-mix(in oklab, var(--color) 85%, var(--accent));
+  box-shadow:
+    0 0 26px -4px var(--accent),
+    inset 0 0 14px -6px var(--accent);
+  transition:
+    transform 0.3s var(--spring),
+    box-shadow 0.3s;
+}
+
+.skill:hover svg {
+  color: var(--color);
+  transform: scale(1.14);
+  box-shadow: 0 0 40px 0 var(--accent);
+}
+
+@media (max-width: 760px) {
+  .skill-group {
+    --from: 180deg !important;
+    position: relative;
+    display: block;
+  }
+
+  .skill-group h3 {
+    position: absolute;
+    left: 0;
+    top: -24px;
+    z-index: 2;
+    margin: 0;
+    font-size: 32px;
+    pointer-events: none;
+  }
+
+  .skill-group:nth-child(2) h3 {
+    left: auto;
+    right: 0;
+  }
+
+  .skill-orbit {
+    --bend: 30px;
+    margin-inline: -20px;
+  }
+
+  .skill {
+    width: 116px;
+    font-size: 14.5px;
+    transform-origin: 50% 26px;
+  }
+
+  .skill svg {
+    width: 52px;
+    height: 52px;
+    padding: 12px;
+  }
+}
+
+/* Bez ruchu nie ma pętli, więc druga kopia listy jest zbędna */
+@media (prefers-reduced-motion: reduce) {
+  .skill-belt ul + ul {
+    display: none;
+  }
+}

@@ -1,0 +1,90 @@
+/* Warstwy nieba (components/space/sky.tsx) i tytuły, przez które przelatuje smuga */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Cienkie linie, które smuga zostawia za sobą przed każdym tytułem */
+.sky-wires {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sky-wires path {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+
+/* Gwiazda na czele smugi */
+.sky-lead {
+  position: fixed;
+  left: -17px;
+  top: -17px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  pointer-events: none;
+  background: #fff;
+  clip-path: polygon(
+    50% 0,
+    56% 44%,
+    100% 50%,
+    56% 56%,
+    50% 100%,
+    44% 56%,
+    0 50%,
+    44% 44%
+  );
+}
+
+/* --lit przesuwa granicę światła po literach. Ustawia ją lib/space/headings.ts,
+   a bez WebGL zostaje 120%, czyli tytuł jest po prostu cały jasny. */
+.trail-heading {
+  --from: 90deg;
+  --lit: 120%;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 -0.06em -0.2em;
+  padding: 0.04em 0.06em 0.24em;
+  font-size: clamp(44px, 5.6vw, 76px);
+  color: transparent;
+  background:
+    linear-gradient(
+      var(--from),
+      #0000 calc(var(--lit) - 34%),
+      #fff calc(var(--lit) - 12%),
+      #a5f0ff var(--lit),
+      #7a6e9e calc(var(--lit) + 5%)
+    ),
+    linear-gradient(var(--from), #a78bff, var(--ink) 55%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  /* czarna obwódka, żeby smuga za literami nie wyglądała jak przekreślenie */
+  filter: drop-shadow(0 0 2.5px #000) drop-shadow(0 0 2.5px #000)
+    drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000);
+}
+
+.trail-heading--from-right {
+  --from: 270deg;
+}
+
+.trail-heading--right {
+  margin-left: auto;
+}
+
+.trail-heading--center {
+  margin: clamp(72px, 9vw, 120px) auto 8px;
+  font-size: clamp(34px, 3.8vw, 50px);
+}

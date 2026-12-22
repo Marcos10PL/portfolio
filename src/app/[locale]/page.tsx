@@ -1,19 +1,25 @@
-import About from "@/components/sections/about";
+import { setRequestLocale } from "next-intl/server";
+import type { Locale } from "next-intl";
 import Contact from "@/components/sections/contact";
-import Home from "@/components/sections/home";
+import Experience from "@/components/sections/experience";
+import Hero from "@/components/sections/hero";
 import Projects from "@/components/sections/projects";
 import Skills from "@/components/sections/skills";
-import { Suspense } from "react";
 
-export default function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+
   return (
     <>
-      <Home />
-      <About />
+      <Hero />
+      <Experience />
+      <Projects />
       <Skills />
-      <Suspense fallback={<div>Loading projects...</div>}>
-        <Projects />
-      </Suspense>
       <Contact />
     </>
   );

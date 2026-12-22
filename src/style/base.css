@@ -1,0 +1,184 @@
+/* Fiolet z logo M, czerń z tła logo, cyjan z logo MyMoney. Jeden, nocny motyw.
+   Te same kolory są w tailwind.config.ts jako klasy (text-lavender, bg-panel...). */
+:root {
+  color-scheme: dark;
+  --violet: #8b51fe;
+  --lavender: #c9b3ff;
+  --cyan: #22d3ee;
+  --ink: #f4f0ff;
+  --soft: #b3a8cc;
+  --line: #3a2a63;
+  --panel: #0d0818;
+  --disc: #0c0716;
+
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+  --font-name: var(--font-marker), "Segoe Print", cursive;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+
+  --page: 1240px;
+  --gutter: max(5vw, 20px);
+  --spring: cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+*,
+*::before,
+*::after {
+  min-width: 0;
+}
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+body {
+  overflow-x: clip;
+  color: var(--ink);
+  font: 17px/1.6 var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: clamp(32px, 3.2vw, 44px);
+}
+
+p {
+  max-width: 60ch;
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.section {
+  position: relative;
+  padding: clamp(72px, 10vw, 140px) var(--gutter);
+}
+
+.section--full {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+}
+
+.container-page {
+  width: 100%;
+  max-width: var(--page);
+  margin: auto;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Logo M jako maska, żeby dało się je pokolorować (i ukryć, gdy rysują je gwiazdy) */
+.logo-m {
+  display: inline-block;
+  aspect-ratio: 244 / 284;
+  background: var(--violet);
+  mask: url("../images/logo.png") center / contain no-repeat;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--lavender);
+  border-radius: 99px;
+  background: #0008;
+  color: var(--ink);
+  font: 600 16px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.button--primary {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+}
+
+.button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #12081f;
+  box-shadow: 0 0 34px #8b51fe99;
+}
+
+/* Strzałka-kometa; leci w stronę kursora */
+.comet {
+  flex: none;
+  width: 36px;
+  height: 18px;
+  fill: var(--cyan);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+a:hover > .comet,
+a:focus-visible > .comet {
+  transform: translateX(7px);
+}
+
+/* Strzałka na skos przy linkach zewnętrznych */
+.arrow-out {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow-out path {
+  transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.arrow-out path:first-child {
+  transform-origin: 3px 13px;
+}
+
+a:is(:hover, :focus-visible) > .arrow-out path:first-child {
+  transform: scale(1.42);
+}
+
+a:is(:hover, :focus-visible) > .arrow-out path:last-child {
+  transform: translate(3.8px, -3.8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

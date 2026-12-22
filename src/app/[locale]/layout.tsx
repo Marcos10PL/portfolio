@@ -1,19 +1,43 @@
 import type { Metadata } from "next";
-import "./../../style/globals.css";
-import Nav from "@/components/nav";
-import { Roboto_Slab } from "next/font/google";
-import Footer from "@/components/footer";
-import ButtonTop from "@/components/button-top";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  Caveat_Brush,
+  Instrument_Sans,
+  Permanent_Marker,
+} from "next/font/google";
 import { notFound } from "next/navigation";
+import Nav from "@/components/nav";
+import Sky from "@/components/space/sky";
 import { routing } from "@/i18n/routing";
-import SwitchLanguage from "@/components/switch-language";
+// Kolejność ma znaczenie: najpierw reset z Tailwinda, potem style sekcji
+import "@/style/tailwind.css";
+import "@/style/base.css";
+import "@/style/sky.css";
+import "@/style/nav.css";
+import "@/style/hero.css";
+import "@/style/experience.css";
+import "@/style/projects.css";
+import "@/style/skills.css";
+import "@/style/contact.css";
 
-const robotoSlab = Roboto_Slab({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
+const marker = Permanent_Marker({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-marker",
 });
+const caveat = Caveat_Brush({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-caveat",
+});
+const instrument = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-instrument",
+});
+
+export const generateStaticParams = () =>
+  routing.locales.map(locale => ({ locale }));
 
 export async function generateMetadata({
   params,
@@ -47,21 +71,19 @@ export default async function RootLayout({
     notFound();
   }
 
+  setRequestLocale(locale);
+
   return (
-    <html lang={locale}>
-      <body
-        className={`${robotoSlab.className} bg-[url("../style/bg.png")] bg-cover bg-center bg-fixed text-slate-300`}
-      >
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={`${marker.variable} ${caveat.variable} ${instrument.variable}`}
+    >
+      <body>
         <NextIntlClientProvider>
-          <header>
-            <Nav />
-          </header>
+          <Sky />
+          <Nav />
           <main>{children}</main>
-          <footer>
-            <Footer />
-          </footer>
-          <ButtonTop />
-          <SwitchLanguage />
         </NextIntlClientProvider>
       </body>
     </html>

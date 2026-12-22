@@ -1,76 +1,135 @@
 {
-  "nav": {
-    "about": "O mnie",
-    "skills": "Umiejętności",
-    "projects": "Projekty",
-    "contact": "Kontakt"
-  },
-  "sections": {
-    "aboutMe": "Fullstack Developer i student informatyki (IV rok) z blisko półtorarocznym doświadczeniem komercyjnym. Buduję aplikacje webowe od interfejsu po backend i wdrożenie. Po godzinach rozwijam własne projekty, w tym pracę inżynierską.",
-    "experience": {
-      "crococode": {
-        "company": "CrocoCode (zdalnie)",
-        "period": "paź 2025 - obecnie",
-        "description": "Tworzenie portalu aukcyjnego, marketplace, systemu rezerwacji i paneli administracyjnych, od interfejsu po backend i wdrożenie.",
-        "details": "Integracje płatności (Stripe, imoje, Wise), kolejki zadań, role i uprawnienia."
-      },
-      "biznesport": {
-        "company": "BiznesPort (zdalnie)",
-        "period": "maj 2025 - wrz 2025",
-        "description": "Rozwój dużego portalu społecznościowego: tworzenie komponentów interfejsu na podstawie projektów w Figmie, rozwój endpointów REST API i integracja płatności Stripe.",
-        "details": "3-miesięczny staż i miesiąc pracy. Współpraca zakończona rekomendacją CEO."
-      }
-    },
-    "projects": {
-      "your-movies": {
-        "name": "Your Movies",
-        "description": "Moja pierwsza aplikacja napisana w Next.js. Służy do wyszukiwania filmów i seriali. Pozwala sprawdzać informacje o tytułach i śledzić premiery kinowe. Komunikuje się z TMDB API."
-      },
-      "money-mate-v2": {
-        "name": "MoneyMate v2",
-        "description": "Przepisana na Nuxt.js wersja aplikacji MoneyMate (pierwotnie napisana w Next.js). Rozszerzona o możliwość dodawania własnych kategorii oraz kont. Oparta o API w Laravelu."
-      },
-      "weather-app": {
-        "name": "WeatherApp",
-        "description": "Mój pierwszy projekt w Vue.js - aplikacja pogodowa, która wyświetla 5-dniową prognozę pogody dla wybranego miasta. Korzysta z GSAP. Komunikuje się z  OpenWeatherMap API."
-      },
-      "games": {
-        "name": "Gry",
-        "description": "Strona z kilkoma grami, zawiera Kółko i Krzyżyk, Memory, Wisielca oraz Papier - Kamień - Nożyce. Każda z gier posiada różne tryby. Jeden z pierwszych projektów w React.js."
-      },
-      "mini-apps": {
-        "name": "Mini aplikacje",
-        "description": "Strona internetowa z zegarem, prognozą pogody i stoperem. Strona korzysta z prostego API umożliwiającego pobranie aktualnej pogody."
-      },
-      "my-money": {
-        "name": "MyMoney v1",
-        "description": "Dashboard do zarządzania finansami dostosowany do własnych potrzeb, stworzony w Nuxt.js z API opartym na Drizzle ORM i PostgreSQL. Własny serwer MCP pozwala dodawać transakcje z poziomu asystenta AI."
-      },
-      "roulette": {
-        "name": "Ruletka",
-        "description": "Gra w ruletkę z trójwymiarowym kołem, w wersji europejskiej i amerykańskiej. Lokalnie zapisuje statystyki sesji i historię rund oraz ma posiada różne tryby. Napisana w Vue.js z Three.js i GSAP."
-      },
-      "plan-node": {
-        "name": "PlanNode",
-        "description": "Praca inżynierska (wciąż rozwijana) - aplikacja do zarządzania projektami i zadaniami z systemem workspace'ów i zapraszania członków zespołu. Tworzona w Next.js z Supabase."
-      },
-      "next-job": {
-        "name": "NextJOB",
-        "description": "Portal z ofertami pracy — umożliwia przeglądanie, filtrowanie i zarządzanie ogłoszeniami oraz aplikowanie na wybrane pozycje. Wykorzystuje Spring Boot REST API oraz Nuxt.js."
-      },
-      "here-i-am": {
-        "name": "Here I Am",
-        "description": "Mobilna aplikacja z algorytmem do wykrywania odgłosów klaskania - system wydaje alarm, który użytkownik może dodatkowo dostosować. Napisana w React Native w połączeniu z Expo."
-      },
-      "website": "strona",
-      "code": "kod",
-      "moreOnMyGitHub": "Więcej na moim GitHubie"
-    }
-  },
-  "skillsOther": "Inne",
   "meta": {
     "title": "Marek Kramarczyk - Fullstack Developer",
     "description": "Marek Kramarczyk - Fullstack Developer. Doświadczenie, umiejętności, projekty i kontakt."
   },
-  "footer": "Wszelkie prawa zastrzeżone"
+  "nav": {
+    "experience": "Doświadczenie",
+    "projects": "Projekty",
+    "skills": "Umiejętności",
+    "contact": "Kontakt",
+    "switchTo": "English"
+  },
+  "home": {
+    "role": "Fullstack Developer",
+    "experience": "Półtora roku doświadczenia komercyjnego",
+    "projects": "Własne projekty, od interfejsu po backend i wdrożenie",
+    "contact": "Kontakt",
+    "stack": "Ulubiony stack",
+    "allSkills": "Wszystkie umiejętności"
+  },
+  "experience": {
+    "title": "Doświadczenie",
+    "bio": "Jestem na czwartym roku informatyki na Uniwersytecie Śląskim. Po godzinach rozwijam własne aplikacje, w tym pracę inżynierską.",
+    "commercial": {
+      "value": "1,5 roku",
+      "label": "pracy komercyjnej"
+    },
+    "total": {
+      "value": "6 lat",
+      "label": "programowania, od technikum w 2020"
+    },
+    "jobs": {
+      "crococode": {
+        "period": "paź 2025 – obecnie, zdalnie",
+        "description": "Tworzę portal aukcyjny, marketplace, system rezerwacji i panele administracyjne, od interfejsu po backend i wdrożenie. Integruję płatności Stripe, imoje i Wise, buduję kolejki zadań oraz role i uprawnienia."
+      },
+      "biznesport": {
+        "period": "maj – wrz 2025, zdalnie",
+        "description": "Rozwijałem duży portal społecznościowy: komponenty interfejsu na podstawie projektów w Figmie, endpointy REST API i płatności Stripe. Trzy miesiące stażu i miesiąc pracy zakończyły się rekomendacją CEO."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projekty po godzinach",
+    "note": "Na zrzutach są przykładowe dane.",
+    "others": "Inne projekty",
+    "more": "Więcej na GitHubie",
+    "code": "Kod",
+    "codeOf": "Kod na GitHubie: {name}",
+    "enlarge": "Powiększ: {name}",
+    "previous": "Poprzedni projekt",
+    "next": "Następny projekt",
+    "previousShot": "Poprzednie zdjęcie",
+    "nextShot": "Następne zdjęcie",
+    "close": "Zamknij",
+    "items": {
+      "plan-node": {
+        "name": "PlanNode",
+        "description": "Moja praca inżynierska, wciąż rozwijana. Zespół zarządza w niej projektami i zadaniami: tablica Kanban i lista, zaproszenia e-mail, cztery role w workspace, komentarze i powiadomienia w czasie rzeczywistym.",
+        "shots": {
+          "board": "Tablica Kanban",
+          "task": "Edycja zadania",
+          "activity": "Historia zmian i komentarze",
+          "projects": "Postęp projektów",
+          "team": "Zespół i role"
+        }
+      },
+      "my-money": {
+        "name": "MyMoney",
+        "description": "Finanse osobiste zrobione pod moje potrzeby: konta, transakcje, pożyczki, inwestycje i miesięczna analiza oszczędności. Własny serwer MCP pozwala dodawać transakcje z poziomu asystenta AI.",
+        "shots": {
+          "dashboard": "Pulpit z majątkiem netto",
+          "analysis": "Analiza miesięczna",
+          "transactions": "Transakcje",
+          "portfolio": "Portfel z celami",
+          "assets": "Aktywa"
+        }
+      },
+      "roulette": {
+        "name": "Ruletka",
+        "description": "Gra z trójwymiarowym kołem w Three.js.",
+        "shots": {
+          "game": "Gra ze statystykami sesji",
+          "start": "Ekran startowy",
+          "table": "Stół z zakładami",
+          "modes": "Tryby gry"
+        }
+      },
+      "your-movies": {
+        "name": "Your Movies",
+        "description": "Wyszukiwarka filmów i seriali.",
+        "shots": {
+          "list": "Lista filmów"
+        }
+      },
+      "next-job": {
+        "name": "NextJOB",
+        "description": "Portal z ofertami pracy.",
+        "shots": {
+          "offers": "Oferty z filtrami"
+        }
+      },
+      "money-mate-v2": {
+        "name": "MoneyMate v2",
+        "description": "Budżet domowy przepisany na Nuxt.",
+        "shots": {
+          "transactions": "Lista transakcji"
+        }
+      },
+      "here-i-am": {
+        "name": "Here I Am",
+        "description": "Klaszczesz, a telefon włącza alarm.",
+        "shots": {
+          "screens": "Trzy ekrany aplikacji"
+        }
+      }
+    }
+  },
+  "skills": {
+    "title": "Umiejętności",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "other": "Inne"
+    }
+  },
+  "contact": {
+    "title": "Porozmawiajmy",
+    "text": "Jestem otwarty na propozycje i chętnie pogadam o ciekawych projektach.",
+    "write": "Napisz maila",
+    "copy": "Skopiuj",
+    "copied": "Skopiowano",
+    "copyFailed": "Zaznacz adres"
+  }
 }

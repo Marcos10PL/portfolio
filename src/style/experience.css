@@ -1,0 +1,88 @@
+.experience {
+  display: grid;
+  grid-template: auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+}
+
+.experience .trail-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 14px;
+}
+
+.experience-bio {
+  font-size: 19px;
+}
+
+.experience-years {
+  display: grid;
+  align-content: start;
+  gap: 26px;
+  margin-top: 20px;
+}
+
+.experience-years div {
+  display: grid;
+  gap: 4px;
+}
+
+.experience-years dt {
+  order: 2;
+  max-width: 34ch;
+  color: var(--soft);
+}
+
+.experience-years dd {
+  font: 400 clamp(58px, 6.6vw, 92px) / 0.95 var(--font-hand);
+  color: var(--lavender);
+}
+
+.experience-years div + div dd {
+  font-size: clamp(42px, 4.4vw, 60px);
+  color: var(--ink);
+}
+
+.experience-jobs {
+  grid-column: 2;
+  grid-row: 2 / 4;
+}
+
+.job {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 40px;
+}
+
+.job + .job {
+  padding: 40px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.job-period {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.job small {
+  color: var(--soft);
+  font-size: 15.5px;
+}
+
+@media (max-width: 820px) {
+  .experience {
+    grid-template: none / minmax(0, 1fr);
+  }
+
+  .experience-years {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 18px 40px;
+    margin-top: 4px;
+  }
+
+  .experience-jobs {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 20px;
+  }
+}

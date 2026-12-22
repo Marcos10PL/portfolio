@@ -1,0 +1,327 @@
+.projects-note {
+  margin-top: 12px;
+  color: var(--soft);
+}
+
+.projects small {
+  color: var(--soft);
+  font-size: 15.5px;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  border: 1px solid #6a4db3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  cursor: zoom-in;
+}
+
+.shot img {
+  width: 100%;
+  aspect-ratio: 1400 / 669;
+  object-fit: cover;
+  object-position: top;
+}
+
+.code-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--cyan);
+  font-weight: 600;
+  transition:
+    color 0.25s,
+    filter 0.25s;
+}
+
+.code-link span {
+  padding: 3px 0;
+  background: linear-gradient(90deg, var(--violet), var(--cyan)) 0 100% / 0 2px
+    no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.code-link .icon {
+  transition: transform 0.3s var(--spring);
+}
+
+.code-link:is(:hover, :focus-visible) {
+  color: #fff;
+  filter: drop-shadow(0 0 9px #22d3ee99);
+}
+
+.code-link:is(:hover, :focus-visible) span {
+  background-size: 100% 2px;
+}
+
+.code-link:hover .icon {
+  transform: scale(1.14);
+}
+
+/* ---------- Dwa główne projekty ---------- */
+
+.big-project {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 28px clamp(28px, 4vw, 60px);
+  margin-top: clamp(44px, 6vw, 80px);
+  perspective: 1500px;
+  scroll-margin-top: 110px;
+}
+
+.big-project + .big-project {
+  margin-top: clamp(120px, 12vw, 170px);
+}
+
+.big-project:nth-child(even) {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+/* --tilt-x i --tilt-y (od -1 do 1) ustawia big-projects.tsx z pozycji kursora */
+.big-project-window {
+  --side: 1;
+  transform: rotateY(calc(var(--tilt-x, 0) * 4deg + var(--side) * 4deg))
+    rotateX(calc(var(--tilt-y, 0) * -3deg));
+  transition: transform 0.25s ease-out;
+}
+
+.big-project:nth-child(even) .big-project-window {
+  --side: -1;
+  order: 2;
+}
+
+.big-project .shot {
+  box-shadow: 0 10px 70px #6a2fe070;
+}
+
+.big-project-text {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.big-project-text h3 {
+  font-size: clamp(44px, 4.6vw, 64px);
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.thumbs button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.thumbs button:hover,
+.thumbs [aria-current="true"] {
+  opacity: 1;
+}
+
+.thumbs [aria-current="true"] {
+  border-color: var(--cyan);
+}
+
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 1400 / 669;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .big-project,
+  .big-project:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .big-project:nth-child(even) .big-project-window {
+    order: 0;
+  }
+
+  .big-project-window {
+    transform: none;
+  }
+}
+
+/* ---------- Karuzela „Inne projekty" ---------- */
+
+.carousel {
+  --card: min(720px, 80vw);
+  --edge: min(50%, 680px); /* tu boczne karty są już całkiem przezroczyste */
+  --clear: calc(var(--card) / 2 + 40px);
+  display: flex;
+  gap: clamp(16px, 2.4vw, 34px);
+  margin-inline: calc(50% - 50vw);
+  padding: 26px calc(50vw - var(--card) / 2) 30px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  mask: linear-gradient(
+    90deg,
+    #0000 calc(50% - var(--edge)),
+    #000 calc(50% - var(--clear)) calc(50% + var(--clear)),
+    #0000 calc(50% + var(--edge))
+  );
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-card {
+  flex: 0 0 var(--card);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  opacity: 0.38;
+  transform: scale(0.9);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.carousel-card.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Przeskok o całą kopię listy ma być niewidoczny */
+.carousel.is-jumping .carousel-card,
+.carousel.is-jumping .carousel-card * {
+  transition: none !important;
+}
+
+.carousel-card .shot {
+  grid-column: 1 / 3;
+  margin-bottom: 14px;
+}
+
+.carousel-card.is-active .shot {
+  box-shadow: 0 6px 34px #6a2fe080;
+}
+
+.carousel-card h3 {
+  font-size: 38px;
+}
+
+.carousel-card p,
+.carousel-card small {
+  grid-column: 1 / 3;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.carousel-controls .button {
+  gap: 11px;
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--disc);
+  border-color: #6a4db3;
+  white-space: nowrap;
+}
+
+.carousel-controls .button:hover {
+  background: #1b0f35;
+  border-color: #a78bff;
+  color: #fff;
+  box-shadow: 0 0 26px -4px #a78bff;
+}
+
+.carousel-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 48px;
+}
+
+.carousel-arrow .comet {
+  width: 72px;
+  height: 22px;
+}
+
+.carousel-arrow:hover .comet {
+  transform: translateX(9px);
+  filter: drop-shadow(0 0 7px var(--cyan));
+}
+
+.carousel-arrow--prev .comet {
+  transform: scaleX(-1);
+}
+
+.carousel-arrow--prev:hover .comet {
+  transform: translateX(-9px) scaleX(-1);
+}
+
+@media (max-width: 480px) {
+  .carousel-controls {
+    gap: 4px;
+  }
+
+  .carousel-controls .button {
+    gap: 9px;
+    padding: 0 15px;
+    font-size: 15px;
+  }
+
+  .carousel-arrow {
+    width: 58px;
+  }
+
+  .carousel-arrow .comet {
+    width: 52px;
+    height: 16px;
+  }
+}
+
+/* ---------- Powiększone zdjęcie ---------- */
+
+.lightbox {
+  max-width: min(94vw, 1400px);
+  max-height: 94vh;
+  margin: auto;
+  background: none;
+  color: #fff;
+}
+
+.lightbox::backdrop {
+  background: #05020bf2;
+}
+
+.lightbox img {
+  width: auto;
+  max-height: 78vh;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lightbox-bar p {
+  margin-right: auto;
+}

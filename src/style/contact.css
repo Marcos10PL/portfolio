@@ -1,0 +1,300 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  overflow-x: clip; /* krążące ikony nie mogą poszerzać strony na telefonie */
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  align-items: start;
+  justify-items: start;
+  margin-block: auto;
+  padding-bottom: 34px;
+}
+
+.contact-grid > * {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+}
+
+.contact .trail-heading {
+  grid-row: 2;
+}
+
+.contact-text {
+  grid-row: 3;
+  max-width: 36ch;
+  margin-top: 26px;
+  font-size: 19px;
+}
+
+.contact-mail {
+  grid-row: 4;
+  display: inline-block;
+  margin-top: 22px;
+  padding-bottom: 8px;
+  color: var(--lavender);
+  font: 400 clamp(30px, 4.2vw, 56px) / 1.15 var(--font-hand);
+  background: linear-gradient(90deg, var(--violet), var(--cyan)) 100% 100% / 0
+    3px no-repeat;
+  transition:
+    background-size 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    color 0.25s,
+    text-shadow 0.25s;
+}
+
+.contact-mail:is(:hover, :focus-visible) {
+  background-size: 100% 3px;
+  color: #fff;
+  text-shadow: 0 0 26px var(--violet);
+}
+
+/* Bez WebGL nie ma smugi, która podkreśla adres, więc kreska jest od razu */
+[data-sky="off"] .contact-mail {
+  background-size: 100% 3px;
+}
+
+.contact-footer {
+  width: 100%;
+  max-width: var(--page);
+  margin: auto;
+  padding-top: 28px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* ---------- Orbita: mail w środku, dookoła kopiowanie, GitHub i LinkedIn ----------
+   Wszystkie wymiary to wielokrotności --u, czyli „piksela projektu".
+   Promień zewnętrznego okręgu czyta też lib/space/trail.ts, bo smuga po nim leci. */
+
+.contact-orbit {
+  --u: clamp(0.6px, min(100vw / 1383, 100vh / 800), 1.1px);
+  --sun: calc(100 * var(--u));
+  --near: calc(152 * var(--u));
+  --far: calc(245 * var(--u));
+  --near-disc: max(54px, calc(64 * var(--u)));
+  --far-disc: max(46px, calc(50 * var(--u)));
+  position: relative;
+  z-index: auto;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  justify-self: end;
+  width: calc(2 * var(--far) + var(--far-disc));
+  aspect-ratio: 1;
+  margin-right: 6px;
+  pointer-events: none;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(2 * var(--radius));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1.5px solid #c9b3ff66;
+  border-radius: 50%;
+}
+
+.orbit-ring--near {
+  --radius: var(--near);
+}
+
+/* Najechanie gdziekolwiek w okręgu zatrzymuje ruch */
+.orbit-ring--far {
+  --radius: var(--far);
+  border-color: #a78bff66;
+  pointer-events: auto;
+}
+
+/* Ramię obraca się wokół środka, a przycisk na jego końcu tyle samo w drugą stronę,
+   dzięki czemu ikona i podpis zawsze stoją prosto. */
+.orbit-arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  rotate: var(--start);
+  animation: orbit var(--lap) linear infinite;
+}
+
+.orbit-arm--near {
+  --radius: var(--near);
+  --disc-size: var(--near-disc);
+  --lap: 70s;
+}
+
+.orbit-arm--far {
+  --radius: var(--far);
+  --disc-size: var(--far-disc);
+  --lap: 130s;
+}
+
+.orbit-arm > * {
+  translate: var(--radius) 0;
+  rotate: calc(-1 * var(--start));
+  animation: orbit-upright var(--lap) linear infinite;
+}
+
+/* Stoi pod kursorem, przy obsłudze z klawiatury i dopóki nie widać jej na ekranie */
+.contact-orbit:is(:hover, :focus-within, :not(.is-visible))
+  :is(.orbit-arm, .orbit-arm > *) {
+  animation-play-state: paused;
+}
+
+@keyframes orbit {
+  from {
+    rotate: var(--start);
+  }
+  to {
+    rotate: calc(var(--start) + 360deg);
+  }
+}
+
+@keyframes orbit-upright {
+  from {
+    rotate: calc(-1 * var(--start));
+  }
+  to {
+    rotate: calc(-1 * var(--start) - 360deg);
+  }
+}
+
+.orbit-item {
+  position: absolute;
+  left: calc(var(--disc-size) / -2);
+  top: calc(var(--disc-size) / -2);
+  display: block;
+  width: var(--disc-size);
+  height: var(--disc-size);
+  border-radius: 50%;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.orbit-item i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--disc);
+  color: var(--accent);
+  box-shadow:
+    0 0 28px -4px var(--accent),
+    inset 0 0 14px -6px var(--accent);
+  transition:
+    scale 0.3s var(--spring),
+    box-shadow 0.3s;
+}
+
+.orbit-item .icon {
+  width: 42%;
+  height: 42%;
+}
+
+.orbit-item:hover i {
+  scale: 1.14;
+  box-shadow: 0 0 46px 0 var(--accent);
+}
+
+.orbit-item b {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 7px);
+  translate: -50% 0;
+  font-size: 16px;
+  font-weight: 600;
+  filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000)
+    drop-shadow(0 0 4px #000);
+}
+
+.orbit-item--sun {
+  --disc-size: var(--sun);
+  left: calc(50% - var(--sun) / 2);
+  top: calc(50% - var(--sun) / 2);
+}
+
+.orbit-item--sun i {
+  border: 0;
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 0 80px var(--violet);
+}
+
+.orbit-item--sun:hover i {
+  box-shadow: 0 0 120px 10px var(--violet);
+}
+
+.orbit-item--sun b {
+  font-size: 20px;
+}
+
+.orbit-item.is-copied {
+  --accent: #4ade9f !important;
+}
+
+.orbit-item.is-copied .icon {
+  animation: pop 0.4s var(--spring);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-30deg);
+  }
+}
+
+@media (max-height: 800px) and (min-width: 821px) {
+  .contact {
+    padding-top: 104px;
+    padding-bottom: 28px;
+  }
+
+  .contact-text {
+    margin-top: 14px;
+  }
+
+  .contact-mail {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    display: block;
+  }
+
+  .contact-text {
+    margin-top: 20px;
+  }
+
+  .contact-mail.is-underlined {
+    background-size: 100% 3px;
+  }
+
+  .contact-orbit {
+    --u: min(100vw / 390, 1.25px);
+    --sun: calc(84 * var(--u));
+    --near: calc(98 * var(--u));
+    --far: calc(150 * var(--u));
+    --near-disc: calc(50 * var(--u));
+    --far-disc: calc(44 * var(--u));
+    margin: 34px auto 40px;
+  }
+
+  .orbit-item b {
+    font-size: 14.5px;
+  }
+
+  .orbit-item--sun b {
+    font-size: 16px;
+  }
+}

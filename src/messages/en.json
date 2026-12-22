@@ -1,72 +1,135 @@
 {
-  "nav": {
-    "about": "About Me",
-    "skills": "Skills",
-    "projects": "Projects",
-    "contact": "Contact"
-  },
-  "sections": {
-    "aboutMe": "Fullstack Developer and computer science student (4th year) with almost a year and a half of commercial experience. I build web applications from the interface to the backend and deployment. After hours I develop my own projects, including my engineering thesis.",
-    "experience": {
-      "crococode": {
-        "company": "CrocoCode (remote)",
-        "period": "Oct 2025 - present",
-        "description": "Building an auction portal, marketplace, booking system and admin dashboards, from the interface to the backend and deployment.",
-        "details": "Payment integrations (Stripe, imoje, Wise), job queues, roles and permissions."
-      },
-      "biznesport": {
-        "company": "BiznesPort (remote)",
-        "period": "May 2025 - Sep 2025",
-        "description": "Development of a large social portal: building UI components based on Figma designs, developing REST API endpoints and integrating Stripe payments.",
-        "details": "3-month internship and one month of employment. The collaboration ended with a recommendation from the CEO."
-      }
-    },
-    "projects": {
-      "your-movies": {
-        "name": "Your Movies",
-        "description": "My first application written in Next.js. Used for searching movies and TV shows. Allows checking information about titles and tracking cinema premieres. Communicates with the TMDB API."
-      },
-      "money-mate-v2": {
-        "name": "MoneyMate v2",
-        "description": "The second version of MoneyMate with a frontend written in Nuxt.js. Extended with the ability to add custom categories and accounts. Based on the same Laravel API."
-      },
-      "weather-app": {
-        "name": "WeatherApp",
-        "description": "My first Vue.js project - a weather app that displays a 5-day forecast for a selected city. Uses GSAP animations. Communicates with the OpenWeatherMap API."
-      },
-      "games": {
-        "name": "Games",
-        "description": "A website with several games including Tic Tac Toe, Memory, Hangman and Rock–Paper–Scissors. Each game has different modes. One of the first projects in React.js."
-      },
-      "my-money": {
-        "name": "MyMoney v1",
-        "description": "A finance management dashboard in Nuxt.js with an API built on Drizzle ORM and PostgreSQL. Its own MCP server lets you add transactions from an AI assistant."
-      },
-      "roulette": {
-        "name": "Roulette",
-        "description": "A roulette game with a three-dimensional wheel, available in European and American versions. Session statistics and round history are saved locally, and the game offers different modes. Built with Vue.js, Three.js and GSAP."
-      },
-      "plan-node": {
-        "name": "PlanNode",
-        "description": "Engineering thesis (still in development) - a project and task management app with a workspace system and team member invitations. Built in Next.js with Supabase."
-      },
-      "next-job": {
-        "name": "NextJOB",
-        "description": "A job listings portal - browse, filter and manage job offers, and apply for selected positions. Uses Spring Boot REST API and Nuxt.js."
-      },
-      "here-i-am": {
-        "name": "Here I Am",
-        "description": "A mobile app with an algorithm for detecting clapping sounds - the system triggers an alarm that the user can customize. Written in React Native with Expo."
-      },
-      "website": "website",
-      "code": "code",
-      "moreOnMyGitHub": "More on my GitHub"
-    }
-  },
-  "skillsOther": "Other",
   "meta": {
     "title": "Marek Kramarczyk - Fullstack Developer",
     "description": "Marek Kramarczyk - Fullstack Developer. Experience, skills, projects and contact."
   },
-  "footer": "All rights reserved"
+  "nav": {
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "switchTo": "Polski"
+  },
+  "home": {
+    "role": "Fullstack Developer",
+    "experience": "A year and a half of commercial experience",
+    "projects": "My own projects, from the interface to the backend and deployment",
+    "contact": "Contact",
+    "stack": "Favourite stack",
+    "allSkills": "All skills"
+  },
+  "experience": {
+    "title": "Experience",
+    "bio": "I am a fourth-year computer science student at the University of Silesia. After hours I develop my own applications, including my engineering thesis.",
+    "commercial": {
+      "value": "1.5 years",
+      "label": "of commercial work"
+    },
+    "total": {
+      "value": "6 years",
+      "label": "of programming, since technical school in 2020"
+    },
+    "jobs": {
+      "crococode": {
+        "period": "Oct 2025 – present, remote",
+        "description": "I build an auction portal, a marketplace, a booking system and admin dashboards, from the interface to the backend and deployment. I integrate Stripe, imoje and Wise payments and build job queues, roles and permissions."
+      },
+      "biznesport": {
+        "period": "May – Sep 2025, remote",
+        "description": "I worked on a large social portal: UI components from Figma designs, REST API endpoints and Stripe payments. A three-month internship and a month of employment ended with a recommendation from the CEO."
+      }
+    }
+  },
+  "projects": {
+    "title": "After-hours projects",
+    "note": "The screenshots show sample data.",
+    "others": "Other projects",
+    "more": "More on my GitHub",
+    "code": "Code",
+    "codeOf": "Code on GitHub: {name}",
+    "enlarge": "Enlarge: {name}",
+    "previous": "Previous project",
+    "next": "Next project",
+    "previousShot": "Previous screenshot",
+    "nextShot": "Next screenshot",
+    "close": "Close",
+    "items": {
+      "plan-node": {
+        "name": "PlanNode",
+        "description": "My engineering thesis, still in development. Teams manage projects and tasks in it: Kanban and list views, email invitations, four workspace roles, comments and real-time notifications.",
+        "shots": {
+          "board": "Kanban board",
+          "task": "Editing a task",
+          "activity": "Change history and comments",
+          "projects": "Project progress",
+          "team": "Team and roles"
+        }
+      },
+      "my-money": {
+        "name": "MyMoney",
+        "description": "Personal finance built for my own needs: accounts, transactions, loans, investments and a monthly savings analysis. Its own MCP server lets me add transactions from an AI assistant.",
+        "shots": {
+          "dashboard": "Net worth dashboard",
+          "analysis": "Monthly analysis",
+          "transactions": "Transactions",
+          "portfolio": "Portfolio with targets",
+          "assets": "Assets"
+        }
+      },
+      "roulette": {
+        "name": "Roulette",
+        "description": "A game with a 3D wheel in Three.js.",
+        "shots": {
+          "game": "Game with session statistics",
+          "start": "Start screen",
+          "table": "Betting table",
+          "modes": "Game modes"
+        }
+      },
+      "your-movies": {
+        "name": "Your Movies",
+        "description": "Search for films and TV shows.",
+        "shots": {
+          "list": "Film list"
+        }
+      },
+      "next-job": {
+        "name": "NextJOB",
+        "description": "A job board.",
+        "shots": {
+          "offers": "Listings with filters"
+        }
+      },
+      "money-mate-v2": {
+        "name": "MoneyMate v2",
+        "description": "A budget app rewritten in Nuxt.",
+        "shots": {
+          "transactions": "Transaction list"
+        }
+      },
+      "here-i-am": {
+        "name": "Here I Am",
+        "description": "You clap and the phone sounds an alarm.",
+        "shots": {
+          "screens": "Three app screens"
+        }
+      }
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "other": "Other"
+    }
+  },
+  "contact": {
+    "title": "Let's talk",
+    "text": "I'm open to offers and always happy to talk about interesting projects.",
+    "write": "Send an e-mail",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Select the address"
+  }
 }
