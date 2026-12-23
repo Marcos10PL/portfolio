@@ -1,31 +1,32 @@
 import { useEffect, useRef } from "react";
+import { clamp } from "@/lib/math";
+import { scrollBehavior } from "@/lib/motion";
+import { reportDrift } from "@/lib/space/drift";
 
-/**
- * Nieskończona karuzela na zwykłym przewijaniu przeglądarki.
- *
- * Lista jest w DOM-ie trzy razy. Zawsze stoimy w środkowej kopii, a gdy ktoś
- * dojedzie do pierwszej lub trzeciej, po zatrzymaniu przeskakujemy o całą kopię.
- * Karty są identyczne, więc tego nie widać.
- *
- * Klasy is-active i is-jumping zmieniamy wprost w DOM-ie: muszą się zmienić
- * w tej samej chwili co pozycja przewijania, a nie dopiero po renderze.
- */
+/** 3 copies; once scrolling stops it jumps back to the middle one. */
 export function useLoopScroll(count: number) {
   const track = useRef<HTMLDivElement>(null);
   const active = useRef(count);
+  const reported = useRef(0);
 
-  const cards = () => [...track.current!.children] as HTMLElement[];
+  const step = useRef(0);
+
+  const cards = () => track.current!.children;
   const cardStep = () => {
-    const [first, ...rest] = cards();
-    return (rest[count - 1].offsetLeft - first.offsetLeft) / count;
+    const list = cards() as HTMLCollectionOf<HTMLElement>;
+    return (list[count].offsetLeft - list[0].offsetLeft) / count;
   };
 
+  // Classes are set on the DOM so they change in the same frame as scrollLeft
   const markActive = () => {
-    const nearest = Math.round(track.current!.scrollLeft / cardStep());
-    active.current = Math.max(0, Math.min(count * 3 - 1, nearest));
-    cards().forEach((card, i) =>
-      card.classList.toggle("is-active", i === active.current),
-    );
+    if (!step.current) return;
+    const nearest = Math.round(track.current!.scrollLeft / step.current);
+    const next = clamp(nearest, 0, count * 3 - 1);
+    const list = cards();
+    if (next !== active.current)
+      list[active.current]?.classList.remove("is-active");
+    list[next].classList.add("is-active");
+    active.current = next;
   };
 
   const backToMiddle = () => {
@@ -34,19 +35,19 @@ export function useLoopScroll(count: number) {
     if (!copies) return;
     const element = track.current!;
     element.classList.add("is-jumping");
-    element.scrollLeft += copies * count * cardStep();
+    element.scrollLeft += copies * count * step.current;
+    reported.current = element.scrollLeft;
     markActive();
-    void element.offsetWidth; // wymusza układ, zanim wrócą animacje
+    void element.offsetWidth; // force layout before transitions come back
     requestAnimationFrame(() => element.classList.remove("is-jumping"));
   };
 
   const goTo = (index: number) => {
     const by = index - active.current;
     backToMiddle();
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.current!.scrollTo({
-      left: (active.current + by) * cardStep(),
-      behavior: still ? "auto" : "smooth",
+      left: (active.current + by) * step.current,
+      behavior: scrollBehavior(),
     });
   };
 
@@ -56,8 +57,13 @@ export function useLoopScroll(count: number) {
     const { signal } = stop;
     let idle: ReturnType<typeof setTimeout>;
 
+    let width = 0;
     const align = () => {
-      element.scrollLeft = active.current * cardStep();
+      if (innerWidth === width) return; // e.g. only the phone URL bar moved
+      width = innerWidth;
+      step.current = cardStep();
+      element.scrollLeft = active.current * step.current;
+      reported.current = element.scrollLeft;
       markActive();
     };
     align();
@@ -65,6 +71,8 @@ export function useLoopScroll(count: number) {
     element.addEventListener(
       "scroll",
       () => {
+        reportDrift(element.scrollLeft - reported.current);
+        reported.current = element.scrollLeft;
         markActive();
         clearTimeout(idle);
         idle = setTimeout(backToMiddle, 160);
@@ -75,7 +83,6 @@ export function useLoopScroll(count: number) {
       stop.abort();
       clearTimeout(idle);
     };
-    // Funkcje powyżej korzystają tylko z refów i `count`
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
 

@@ -7,7 +7,7 @@ export default function Contact() {
   const t = useTranslations("contact");
 
   return (
-    <section className="section contact" id="contact" data-sky-click>
+    <section className="section contact" id="contact" tabIndex={-1}>
       <div className="container-page contact-grid">
         <TrailHeading>{t("title")}</TrailHeading>
         <p className="contact-text">{t("text")}</p>
@@ -20,7 +20,6 @@ export default function Contact() {
         </a>
         <ContactOrbit />
       </div>
-      <footer className="contact-footer">© 2026 Marek Kramarczyk</footer>
     </section>
   );
 }

@@ -1,51 +1,70 @@
 {
   "meta": {
-    "title": "Marek Kramarczyk - Fullstack Developer",
-    "description": "Marek Kramarczyk - Fullstack Developer. Experience, skills, projects and contact."
+    "title": "Marek Kramarczyk – Fullstack Developer",
+    "description": "Fullstack developer – I build web apps with Nuxt, Vue, Next.js and NestJS – from the UI through the backend to deployment. Experience, projects, contact."
   },
   "nav": {
     "experience": "Experience",
     "projects": "Projects",
     "skills": "Skills",
     "contact": "Contact",
-    "switchTo": "Polski"
+    "switchTo": "Polski",
+    "skip": "Skip to content",
+    "home": "Marek Kramarczyk – back to top"
   },
   "home": {
     "role": "Fullstack Developer",
-    "experience": "A year and a half of commercial experience",
+    "experience": "Over a year and a half of commercial experience",
     "projects": "My own projects, from the interface to the backend and deployment",
     "contact": "Contact",
-    "stack": "Favourite stack",
-    "allSkills": "All skills"
+    "stack": "Favourite stack"
   },
   "experience": {
     "title": "Experience",
-    "bio": "I am a fourth-year computer science student at the University of Silesia. After hours I develop my own applications, including my engineering thesis.",
+    "bio": "I build web applications from the interface, through the backend and database, all the way to deployment. Commercially I work mostly with Nuxt and Nest.js, and after hours I develop my own projects.",
+    "schoolsTitle": "Education",
+    "extras": {
+      "languages": "Languages",
+      "languagesValue": "Polish (native), English (B2)"
+    },
+    "schools": {
+      "university": {
+        "degree": "Computer Science, BEng",
+        "school": "University of Silesia, Katowice"
+      },
+      "technikum": {
+        "degree": "IT technician",
+        "school": "PZ2SOMSIT, Oświęcim"
+      }
+    },
+    "years": "{years, plural, one {#+ year} other {#+ years}}",
     "commercial": {
-      "value": "1.5 years",
       "label": "of commercial work"
     },
     "total": {
-      "value": "6 years",
-      "label": "of programming, since technical school in 2020"
+      "label": "of programming"
     },
     "jobs": {
       "crococode": {
-        "period": "Oct 2025 – present, remote",
-        "description": "I build an auction portal, a marketplace, a booking system and admin dashboards, from the interface to the backend and deployment. I integrate Stripe, imoje and Wise payments and build job queues, roles and permissions."
+        "period": "Oct 2025 – present",
+        "place": "remote",
+        "description": "I co-build large applications, including an auction portal, an e-commerce marketplace, a booking system, a MICE venue portal for companies, admin dashboards and integration systems. I implement Stripe, imoje and Wise payment systems with webhook handling and build role and permission systems as well as job queues. I write unit and integration tests and do code reviews."
       },
       "biznesport": {
-        "period": "May – Sep 2025, remote",
-        "description": "I worked on a large social portal: UI components from Figma designs, REST API endpoints and Stripe payments. A three-month internship and a month of employment ended with a recommendation from the CEO."
+        "period": "May – Sep 2025",
+        "place": "remote",
+        "description": "I developed a commercial social portal during a three-month internship and a month of employment. I built features and UI components from Figma designs, built REST API endpoints, integrated Stripe payments and manually tested the features being shipped. I left with a recommendation from the CEO."
       }
     }
   },
   "projects": {
-    "title": "After-hours projects",
-    "note": "The screenshots show sample data.",
+    "title": "Personal projects",
+    "note": "The data shown in the screenshots is fictional.",
     "others": "Other projects",
     "more": "More on my GitHub",
     "code": "Code",
+    "live": "Website",
+    "liveOf": "Project website: {name}",
     "codeOf": "Code on GitHub: {name}",
     "enlarge": "Enlarge: {name}",
     "previous": "Previous project",
@@ -56,7 +75,7 @@
     "items": {
       "plan-node": {
         "name": "PlanNode",
-        "description": "My engineering thesis, still in development. Teams manage projects and tasks in it: Kanban and list views, email invitations, four workspace roles, comments and real-time notifications.",
+        "description": "My engineering thesis: a system for managing projects and coordinating team work in real time. It lets you organise tasks in a list and on a Kanban board, invite members and give them suitable roles, and track progress. It also has a change history, task comments and notifications.",
         "shots": {
           "board": "Kanban board",
           "task": "Editing a task",
@@ -78,7 +97,7 @@
       },
       "roulette": {
         "name": "Roulette",
-        "description": "A game with a 3D wheel in Three.js.",
+        "description": "3D roulette with several game modes, stats and a leaderboard.",
         "shots": {
           "game": "Game with session statistics",
           "start": "Start screen",
@@ -86,35 +105,22 @@
           "modes": "Game modes"
         }
       },
-      "your-movies": {
-        "name": "Your Movies",
-        "description": "Search for films and TV shows.",
-        "shots": {
-          "list": "Film list"
-        }
-      },
       "next-job": {
         "name": "NextJOB",
-        "description": "A job board.",
+        "description": "A job board with offer search for candidates and a dashboard for employers.",
         "shots": {
           "offers": "Listings with filters"
         }
       },
-      "money-mate-v2": {
-        "name": "MoneyMate v2",
-        "description": "A budget app rewritten in Nuxt.",
-        "shots": {
-          "transactions": "Transaction list"
-        }
-      },
       "here-i-am": {
         "name": "Here I Am",
-        "description": "You clap and the phone sounds an alarm.",
+        "description": "A mobile app that sounds an alarm when you clap, so the phone is easy to find.",
         "shots": {
           "screens": "Three app screens"
         }
       }
-    }
+    },
+    "gallery": "Gallery: {name}"
   },
   "skills": {
     "title": "Skills",
@@ -130,6 +136,30 @@
     "write": "Send an e-mail",
     "copy": "Copy",
     "copied": "Copied",
-    "copyFailed": "Select the address"
+    "copyFailed": "Select the address",
+    "copyLabel": "Copy email address",
+    "copiedStatus": "Email address copied",
+    "copyFailedStatus": "Couldn't copy – select the address by hand"
+  },
+  "motion": {
+    "pause": "Pause animations",
+    "resume": "Resume animations"
+  },
+  "links": {
+    "newTab": "(opens in a new tab)"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address doesn't lead anywhere. The link may be outdated or contain a typo.",
+    "home": "Back to the home page"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "The page ran into an error. Try again or reload the page.",
+    "retry": "Try again"
+  },
+  "belt": {
+    "previous": "Previous skills: {group}",
+    "next": "Next skills: {group}"
   }
 }

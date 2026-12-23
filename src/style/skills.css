@@ -4,38 +4,69 @@
 
 .skills-groups {
   display: grid;
-  gap: clamp(34px, 6.4vh, 72px);
-  margin-top: clamp(36px, 5vh, 54px);
+  gap: clamp(2.125rem, 6.4vh, 4.5rem);
+  margin-top: clamp(2.25rem, 5vh, 3.375rem);
 }
 
 .skill-group {
   --from: 90deg;
   display: flex;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
-/* Środkowa grupa (Backend) jest lustrzana i zaczyna się z prawej */
 .skill-group:nth-child(2) {
   --from: 270deg;
   flex-direction: row-reverse;
 }
 
-.skill-group h3 {
+.skill-head {
   flex: none;
   align-self: flex-start;
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
   margin-top: 84px;
-  padding: 4px 3px;
+}
+
+.skill-group:nth-child(2) .skill-head {
+  justify-items: end;
+}
+
+.belt-arrows {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.belt-arrows .carousel-arrow {
+  width: 3.5rem;
+  height: 2.75rem;
+}
+
+.belt-arrows .comet {
+  width: 3rem;
+  height: 1rem;
+  fill: var(--accent);
+}
+
+.belt-arrows [aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: inherit;
+}
+
+.skill-group h3 {
+  padding: 0.25rem 0.1875rem;
   color: transparent;
   background: linear-gradient(var(--from), var(--ink) 35%, var(--accent));
   background-clip: text;
   -webkit-background-clip: text;
-  font-size: 46px;
+  font-size: 2.875rem;
   line-height: 1;
 }
 
-/* --bend: o ile piksela orbita opada na końcach. Czyta to też skill-orbit.tsx. */
+/* Read by lib/belt.ts: --bend (arc drop at the ends), --belt-middle (icon height at the top) */
 .skill-orbit {
   --bend: 52px;
+  --belt-middle: 59px;
   position: relative;
   flex: 1;
 }
@@ -61,9 +92,13 @@
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
-  cursor: grab;
+  cursor: var(--cursor-grab);
   touch-action: pan-x pan-y;
-  mask: linear-gradient(90deg, #0000, #000 12% 88%, #0000);
+}
+
+/* The belt reaches into the margin on phones, where an outer ring is clipped */
+.skill-belt:focus-visible {
+  outline-offset: -3px;
 }
 
 .skill-belt::-webkit-scrollbar {
@@ -71,7 +106,7 @@
 }
 
 .skill-belt:active {
-  cursor: grabbing;
+  cursor: var(--cursor-grabbing);
 }
 
 .skill-belt ul {
@@ -84,15 +119,18 @@
   flex: none;
   display: grid;
   justify-items: center;
-  gap: 9px;
+  gap: 0.5625rem;
   width: 168px;
   color: color-mix(in oklab, var(--accent) 34%, #fff);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
   user-select: none;
   transform-origin: 50% 31px;
+}
+
+.skill-belt.is-on .skill {
   will-change: transform;
 }
 
@@ -104,8 +142,9 @@
   border-radius: 50%;
   background: var(--disc);
   color: color-mix(in oklab, var(--color) 85%, var(--accent));
+  /* Fits the belt's top padding, which clips it */
   box-shadow:
-    0 0 26px -4px var(--accent),
+    0 0 18px -4px var(--accent),
     inset 0 0 14px -6px var(--accent);
   transition:
     transform 0.3s var(--spring),
@@ -115,39 +154,60 @@
 .skill:hover svg {
   color: var(--color);
   transform: scale(1.14);
-  box-shadow: 0 0 40px 0 var(--accent);
+  box-shadow: 0 0 24px -2px var(--accent);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .skill-group {
     --from: 180deg !important;
     position: relative;
     display: block;
   }
 
-  .skill-group h3 {
+  .skill-head {
     position: absolute;
     left: 0;
-    top: -24px;
+    top: -1.625rem;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0;
-    font-size: 32px;
     pointer-events: none;
   }
 
-  .skill-group:nth-child(2) h3 {
+  .skill-group:nth-child(2) .skill-head {
     left: auto;
     right: 0;
+    flex-direction: row-reverse;
+  }
+
+  .skill-group h3 {
+    font-size: 2rem;
+  }
+
+  .belt-arrows {
+    pointer-events: auto;
+  }
+
+  .belt-arrows .carousel-arrow {
+    width: 2.75rem;
+  }
+
+  .belt-arrows .comet {
+    width: 2.25rem;
+    height: 0.75rem;
   }
 
   .skill-orbit {
     --bend: 30px;
+    --belt-middle: 54px;
     margin-inline: -20px;
   }
 
   .skill {
     width: 116px;
-    font-size: 14.5px;
+    font-size: 0.90625rem;
     transform-origin: 50% 26px;
   }
 
@@ -158,9 +218,6 @@
   }
 }
 
-/* Bez ruchu nie ma pętli, więc druga kopia listy jest zbędna */
-@media (prefers-reduced-motion: reduce) {
-  .skill-belt ul + ul {
-    display: none;
-  }
+.skill-orbit.is-still ul + ul {
+  display: none;
 }

@@ -1,21 +1,21 @@
 .projects-note {
-  margin-top: 12px;
+  margin-top: 0.75rem;
   color: var(--soft);
 }
 
 .projects small {
   color: var(--soft);
-  font-size: 15.5px;
+  font-size: 0.96875rem;
 }
 
 .shot {
   display: block;
   width: 100%;
-  border: 1px solid #6a4db3;
+  border: 2px solid color-mix(in srgb, var(--violet-light) 28%, transparent);
   border-radius: 14px;
   overflow: hidden;
   background: var(--panel);
-  cursor: zoom-in;
+  cursor: var(--cursor-zoom);
 }
 
 .shot img {
@@ -25,11 +25,17 @@
   object-position: top;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
 .code-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
+  gap: 0.5625rem;
+  min-height: 2.75rem;
   color: var(--cyan);
   font-weight: 600;
   transition:
@@ -38,10 +44,10 @@
 }
 
 .code-link span {
-  padding: 3px 0;
+  padding: 0.1875rem 0;
   background: linear-gradient(90deg, var(--violet), var(--cyan)) 0 100% / 0 2px
     no-repeat;
-  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+  transition: background-size 0.35s var(--ease-out);
 }
 
 .code-link .icon {
@@ -61,75 +67,79 @@
   transform: scale(1.14);
 }
 
-/* ---------- Dwa główne projekty ---------- */
-
 .big-project {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
   align-items: center;
-  gap: 28px clamp(28px, 4vw, 60px);
-  margin-top: clamp(44px, 6vw, 80px);
+  gap: 1.75rem clamp(1.75rem, 4vw, 3.75rem);
+  margin-top: clamp(2.75rem, 6vw, 5rem);
   perspective: 1500px;
-  scroll-margin-top: 110px;
+  scroll-margin-top: 6.875rem;
 }
 
 .big-project + .big-project {
-  margin-top: clamp(120px, 12vw, 170px);
+  margin-top: clamp(7.5rem, 12vw, 10.625rem);
 }
 
 .big-project:nth-child(even) {
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 }
 
-/* --tilt-x i --tilt-y (od -1 do 1) ustawia big-projects.tsx z pozycji kursora */
+/* No transform at rest (big-projects.tsx tilts it only under the cursor): a 3D layer blurs the shot */
 .big-project-window {
-  --side: 1;
-  transform: rotateY(calc(var(--tilt-x, 0) * 4deg + var(--side) * 4deg))
-    rotateX(calc(var(--tilt-y, 0) * -3deg));
   transition: transform 0.25s ease-out;
 }
 
 .big-project:nth-child(even) .big-project-window {
-  --side: -1;
   order: 2;
 }
 
 .big-project .shot {
-  box-shadow: 0 10px 70px #6a2fe070;
+  box-shadow:
+    0 0 18px #a78bff40,
+    0 10px 70px #6a2fe070;
 }
 
 .big-project-text {
   display: grid;
   justify-items: start;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .big-project-text h3 {
-  font-size: clamp(44px, 4.6vw, 64px);
+  font-size: clamp(2.75rem, 4.6vw, 4rem);
 }
 
 .thumbs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
 }
 
 .thumbs button {
-  border: 1px solid var(--line);
+  border: 2px solid transparent;
   border-radius: 8px;
   overflow: hidden;
-  opacity: 0.6;
-  transition: opacity 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.thumbs img {
+  filter: brightness(0.6);
+  transition: filter 0.2s;
+}
+
+.thumbs button:hover img,
+.thumbs [aria-current="true"] img {
+  filter: none;
 }
 
 .thumbs button:hover,
 .thumbs [aria-current="true"] {
-  opacity: 1;
-}
-
-.thumbs [aria-current="true"] {
-  border-color: var(--cyan);
+  border-color: color-mix(in srgb, var(--cyan) 40%, transparent);
+  box-shadow: 0 0 10px #22d3ee1f;
 }
 
 .thumbs img {
@@ -138,7 +148,7 @@
   object-fit: cover;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .big-project,
   .big-project:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
@@ -149,30 +159,34 @@
   }
 
   .big-project-window {
-    transform: none;
+    transform: none !important; /* beats the inline tilt */
   }
 }
 
-/* ---------- Karuzela „Inne projekty" ---------- */
-
 .carousel {
-  --card: min(720px, 80vw);
-  --edge: min(50%, 680px); /* tu boczne karty są już całkiem przezroczyste */
-  --clear: calc(var(--card) / 2 + 40px);
+  --card: min(45rem, 80vw);
+  --edge: min(50%, 42.5rem);
+  --clear: calc(var(--card) / 2 + 2.5rem);
   display: flex;
-  gap: clamp(16px, 2.4vw, 34px);
+  gap: clamp(1rem, 2.4vw, 2.125rem);
   margin-inline: calc(50% - 50vw);
-  padding: 26px calc(50vw - var(--card) / 2) 30px;
+  padding: 1.625rem calc(50vw - var(--card) / 2) 1.875rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  mask: linear-gradient(
-    90deg,
-    #0000 calc(50% - var(--edge)),
-    #000 calc(50% - var(--clear)) calc(50% + var(--clear)),
-    #0000 calc(50% + var(--edge))
-  );
+}
+
+/* On phones the clear middle is wider than the screen: the mask would only cost a GPU pass */
+@media (min-width: 32.5em) {
+  .carousel {
+    mask: linear-gradient(
+      90deg,
+      #0000 calc(50% - var(--edge)),
+      #000 calc(50% - var(--clear)) calc(50% + var(--clear)),
+      #0000 calc(50% + var(--edge))
+    );
+  }
 }
 
 .carousel::-webkit-scrollbar {
@@ -184,7 +198,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px 20px;
+  gap: 0.25rem 1.25rem;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   opacity: 0.38;
@@ -194,12 +208,17 @@
     transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.carousel-card.is-active {
+.carousel-card.is-active,
+.carousel-card:focus-within {
   opacity: 1;
   transform: none;
 }
 
-/* Przeskok o całą kopię listy ma być niewidoczny */
+/* Inside: the edge mask would cut an outline drawn outside the box */
+.carousel:focus-visible {
+  outline-offset: -3px;
+}
+
 .carousel.is-jumping .carousel-card,
 .carousel.is-jumping .carousel-card * {
   transition: none !important;
@@ -207,15 +226,17 @@
 
 .carousel-card .shot {
   grid-column: 1 / 3;
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
 }
 
 .carousel-card.is-active .shot {
-  box-shadow: 0 6px 34px #6a2fe080;
+  box-shadow:
+    0 0 14px #a78bff40,
+    0 6px 34px #6a2fe080;
 }
 
 .carousel-card h3 {
-  font-size: 38px;
+  font-size: 2.375rem;
 }
 
 .carousel-card p,
@@ -227,36 +248,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .carousel-controls .button {
-  gap: 11px;
-  min-height: 46px;
-  padding: 0 20px;
-  background: var(--disc);
-  border-color: #6a4db3;
+  gap: 0.6875rem;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
   white-space: nowrap;
-}
-
-.carousel-controls .button:hover {
-  background: #1b0f35;
-  border-color: #a78bff;
-  color: #fff;
-  box-shadow: 0 0 26px -4px #a78bff;
 }
 
 .carousel-arrow {
   flex: none;
   display: grid;
   place-items: center;
-  width: 84px;
-  height: 48px;
+  width: 5.25rem;
+  height: 3rem;
 }
 
 .carousel-arrow .comet {
-  width: 72px;
-  height: 22px;
+  width: 4.5rem;
+  height: 1.375rem;
 }
 
 .carousel-arrow:hover .comet {
@@ -272,56 +284,156 @@
   transform: translateX(-9px) scaleX(-1);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .carousel-controls {
-    gap: 4px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.5rem 1rem;
   }
 
   .carousel-controls .button {
-    gap: 9px;
-    padding: 0 15px;
-    font-size: 15px;
+    order: 1;
+    grid-column: 1 / -1;
+    justify-self: center;
+    gap: 0.5625rem;
+    padding: 0 0.9375rem;
+    font-size: 0.9375rem;
   }
 
   .carousel-arrow {
-    width: 58px;
+    justify-self: start;
+    width: 3.625rem;
+  }
+
+  .carousel-arrow--prev {
+    justify-self: end;
   }
 
   .carousel-arrow .comet {
-    width: 52px;
-    height: 16px;
+    width: 3.25rem;
+    height: 1rem;
   }
 }
 
-/* ---------- Powiększone zdjęcie ---------- */
-
 .lightbox {
-  max-width: min(94vw, 1400px);
-  max-height: 94vh;
-  margin: auto;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / 1fr;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   background: none;
-  color: #fff;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.lightbox:not([open]) {
+  display: none;
 }
 
 .lightbox::backdrop {
-  background: #05020bf2;
+  background:
+    radial-gradient(120% 50% at 50% 110%, #5b2bd04d, transparent 70%),
+    radial-gradient(60% 40% at 50% -10%, #2a6bff1f, transparent 70%), #030108fa;
 }
 
-.lightbox img {
-  width: auto;
-  max-height: 78vh;
-  margin: auto;
-  border-radius: 10px;
-}
-
-.lightbox-bar {
+.lightbox-top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
+  justify-content: space-between;
+  padding: 1rem;
 }
 
-.lightbox-bar p {
-  margin-right: auto;
+.lightbox-count {
+  padding-left: 0.5rem;
+  color: var(--cyan);
+  font: 600 0.9375rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-button {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+.lightbox-close {
+  margin-left: auto;
+}
+
+.lightbox-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0.5rem 7rem;
+  touch-action: pan-y pinch-zoom;
+  container-type: size;
+}
+
+/* Fills the stage, but the shots (1400px) only stretch a little */
+.lightbox-stage img {
+  width: min(100cqw, 100cqh * var(--ratio), 96rem);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 60px #8b51fe33;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lightbox-arrow--prev {
+  left: 1rem;
+}
+
+.lightbox-arrow--next {
+  right: 1rem;
+}
+
+.lightbox-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: none;
+  padding: 1rem var(--gutter) 1.5rem;
+  color: var(--soft);
+  text-align: center;
+}
+
+.lightbox-caption .bullet {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: var(--violet-light);
+}
+
+/* Side arrows only on wide screens; below, a row of their own under the caption */
+@media (max-width: 68.75em) {
+  .lightbox-stage {
+    padding: 0 1rem;
+  }
+
+  .lightbox-caption {
+    padding-bottom: 0.5rem;
+  }
+
+  .lightbox-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .lightbox-arrow {
+    position: static;
+    translate: none;
+  }
 }

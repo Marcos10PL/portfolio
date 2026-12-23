@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import type { Project } from "@/data/projects";
-import { ExternalArrow, GithubIcon } from "../icons";
+import ExternalLink from "../external-link";
+import { GithubIcon, GlobeIcon } from "../icons";
 
 export default function CodeLink({
   project,
@@ -13,18 +14,30 @@ export default function CodeLink({
 }) {
   const t = useTranslations("projects");
 
+  const name = t(`items.${project.id}.name`);
+  const links = [
+    { href: project.live, Icon: GlobeIcon, key: "live" },
+    { href: project.repo, Icon: GithubIcon, key: "code" },
+  ] as const;
+
   return (
-    <a
-      className="code-link"
-      href={project.repo}
-      target="_blank"
-      rel="noopener"
-      tabIndex={tabIndex}
-      aria-label={t("codeOf", { name: t(`items.${project.id}.name`) })}
-    >
-      <GithubIcon />
-      <span>{t("code")}</span>
-      <ExternalArrow />
-    </a>
+    <div className="project-links">
+      {links.map(
+        ({ href, Icon, key }) =>
+          href && (
+            <ExternalLink
+              key={key}
+              className="code-link"
+              href={href}
+              tabIndex={tabIndex}
+              aria-label={t(`${key}Of`, { name })}
+              arrow
+            >
+              <Icon />
+              <span>{t(key)}</span>
+            </ExternalLink>
+          ),
+      )}
+    </div>
   );
 }

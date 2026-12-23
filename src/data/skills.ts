@@ -1,5 +1,4 @@
-// Ikony leżą w public/tech-icons.svg jako <symbol id="...">. Nowa technologia:
-// dopisz symbol do tego pliku, a tutaj nazwę, id symbolu i kolor ikony.
+// Icons are <symbol>s in images/tech-icons.svg: new tech needs a symbol there and an entry here
 export type Skill = { name: string; icon: string; color: string };
 
 const frontend: Skill[] = [
@@ -19,6 +18,7 @@ const frontend: Skill[] = [
   { name: "Bootstrap", icon: "bootstrap", color: "#997ac5" },
   { name: "HTML/CSS", icon: "html-css", color: "#e34f26" },
   { name: "Vite", icon: "vite", color: "#9f4eff" },
+  { name: "Three.js", icon: "three-js", color: "#ffffff" },
 ];
 
 const backend: Skill[] = [
@@ -27,9 +27,11 @@ const backend: Skill[] = [
   { name: "Express.js", icon: "express-js", color: "#ffffff" },
   { name: "PHP", icon: "php", color: "#777bb4" },
   { name: "Laravel", icon: "laravel", color: "#ff2d20" },
+  { name: "Spring Boot", icon: "spring-boot", color: "#6db33f" },
   { name: "REST API", icon: "rest-api", color: "#9966ff" },
   { name: "JWT", icon: "jwt", color: "#ffffff" },
   { name: "WebSockets", icon: "websockets", color: "#9966ff" },
+  { name: "Socket.IO", icon: "socket-io", color: "#ffffff" },
   { name: "Swagger", icon: "swagger", color: "#85ea2d" },
   { name: "Zod", icon: "zod", color: "#408aff" },
   { name: "BullMQ", icon: "bullmq", color: "#e5484d" },
@@ -48,6 +50,7 @@ const other: Skill[] = [
   { name: "Git", icon: "git", color: "#f03c2e" },
   { name: "Linux", icon: "linux", color: "#fcc624" },
   { name: "Docker", icon: "docker", color: "#6172ff" },
+  { name: "GitHub Actions", icon: "github-actions", color: "#2088ff" },
   { name: "Vercel", icon: "vercel", color: "#ffffff" },
   { name: "Sentry", icon: "sentry", color: "#89839d" },
   { name: "Jest", icon: "jest", color: "#d75f6c" },
@@ -75,17 +78,16 @@ export const skillGroups = [
 ] as const;
 
 const favouriteNames = [
+  "TypeScript",
   "Nuxt",
   "Vue.js",
-  "TypeScript",
   "Next.js",
   "Tailwind CSS",
   "Nest.js",
-  "PostgreSQL",
   "Drizzle ORM",
+  "PostgreSQL",
 ];
 
-// Ulubiony stack na pierwszym ekranie, w tej kolejności
 export const favouriteSkills = favouriteNames.flatMap(
   name => [...frontend, ...backend, ...other].find(s => s.name === name) ?? [],
 );

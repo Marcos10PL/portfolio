@@ -1,8 +1,6 @@
-export type Program = {
+type Program = {
   use: () => void;
-  /** Adres zmiennej `uniform` w shaderze; tablice podaje się jako "P[0]". */
   uniform: (name: string) => WebGLUniformLocation | null;
-  /** Podpina bufor pod atrybut: `size` liczb na każdą cząsteczkę. */
   attribute: (name: string, buffer: WebGLBuffer, size: number) => void;
   dispose: () => void;
 };
@@ -33,11 +31,12 @@ export function createProgram(
   gl.linkProgram(program);
 
   const uniforms = new Map<string, WebGLUniformLocation | null>();
+  const attributes = new Map<string, number>();
 
   return {
     use() {
       gl.useProgram(program);
-      // Atrybuty poprzedniego programu mogą wskazywać na skasowany już bufor
+      // The previous program's attributes may point to an already deleted buffer
       for (let i = 0; i < 8; i++) gl.disableVertexAttribArray(i);
     },
     uniform(name) {
@@ -47,7 +46,11 @@ export function createProgram(
       return uniforms.get(name) ?? null;
     },
     attribute(name, buffer, size) {
-      const location = gl.getAttribLocation(program, name);
+      let location = attributes.get(name);
+      if (location === undefined) {
+        location = gl.getAttribLocation(program, name);
+        attributes.set(name, location);
+      }
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.enableVertexAttribArray(location);
       gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);

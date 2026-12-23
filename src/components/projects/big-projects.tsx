@@ -7,8 +7,10 @@ import type { Project } from "@/data/projects";
 import CodeLink from "./code-link";
 import { useGallery } from "./gallery";
 import Shot from "./shot";
+import { isStill } from "@/lib/motion";
 
-/** Zrzuty lekko odchylają się za kursorem; same obroty są w projects.css. */
+let frame = 0;
+let pointer = { x: 0, y: 0 };
 function tilt({
   pointerType,
   currentTarget,
@@ -16,16 +18,39 @@ function tilt({
   clientY,
 }: PointerEvent<HTMLElement>) {
   if (pointerType !== "mouse") return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const { style } = currentTarget;
-  style.setProperty("--tilt-x", ((clientX / innerWidth) * 2 - 1).toFixed(2));
-  style.setProperty("--tilt-y", ((clientY / innerHeight) * 2 - 1).toFixed(2));
+  pointer = { x: clientX, y: clientY };
+  frame ||= requestAnimationFrame(() => {
+    frame = 0;
+    if (isStill()) return;
+    const x = ((pointer.x / innerWidth) * 2 - 1).toFixed(2);
+    const y = ((pointer.y / innerHeight) * 2 - 1).toFixed(2);
+    for (const pane of currentTarget.querySelectorAll<HTMLElement>(
+      ".big-project-window",
+    )) {
+      pane.style.transform = `rotateY(${+x * 4}deg) rotateX(${-y * 3}deg)`;
+    }
+  });
+}
+
+function untilt({ currentTarget }: PointerEvent<HTMLElement>) {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  for (const pane of currentTarget.querySelectorAll<HTMLElement>(
+    ".big-project-window",
+  )) {
+    pane.style.removeProperty("transform");
+  }
 }
 
 export default function BigProjects({ projects }: { projects: Project[] }) {
   return (
-    <div onPointerMove={tilt} data-trail-gap>
-      {projects.map(project => (
+    <div
+      className="big-projects"
+      onPointerMove={tilt}
+      onPointerLeave={untilt}
+      data-trail-gap
+    >
+      {projects.map((project) => (
         <BigProject key={project.id} project={project} />
       ))}
     </div>
@@ -49,7 +74,12 @@ function BigProject({ project }: { project: Project }) {
               aria-label={t(`items.${id}.shots.${key}`)}
               onClick={() => select(project, index)}
             >
-              <Image src={image} alt="" sizes="160px" />
+              <Image
+                src={image}
+                alt=""
+                sizes="(max-width: 900px) 18vw, 160px"
+                quality={90}
+              />
             </button>
           ))}
         </div>

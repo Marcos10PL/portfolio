@@ -1,51 +1,70 @@
 {
   "meta": {
-    "title": "Marek Kramarczyk - Fullstack Developer",
-    "description": "Marek Kramarczyk - Fullstack Developer. Doświadczenie, umiejętności, projekty i kontakt."
+    "title": "Marek Kramarczyk – Fullstack Developer",
+    "description": "Fullstack developer – tworzę aplikacje webowe w Nuxt, Vue, Next.js i NestJS – od interfejsu, przez backend, po wdrożenie. Doświadczenie, projekty, kontakt."
   },
   "nav": {
     "experience": "Doświadczenie",
     "projects": "Projekty",
     "skills": "Umiejętności",
     "contact": "Kontakt",
-    "switchTo": "English"
+    "switchTo": "English",
+    "skip": "Przejdź do treści",
+    "home": "Marek Kramarczyk – początek strony"
   },
   "home": {
     "role": "Fullstack Developer",
-    "experience": "Półtora roku doświadczenia komercyjnego",
+    "experience": "Ponad półtora roku doświadczenia komercyjnego",
     "projects": "Własne projekty, od interfejsu po backend i wdrożenie",
     "contact": "Kontakt",
-    "stack": "Ulubiony stack",
-    "allSkills": "Wszystkie umiejętności"
+    "stack": "Ulubiony stack"
   },
   "experience": {
     "title": "Doświadczenie",
-    "bio": "Jestem na czwartym roku informatyki na Uniwersytecie Śląskim. Po godzinach rozwijam własne aplikacje, w tym pracę inżynierską.",
+    "bio": "Tworzę aplikacje webowe od interfejsu, przez backend i bazę danych, aż po wdrożenie. Komercyjnie pracuję głównie w Nuxt i Nest.js, a po godzinach rozwijam własne projekty.",
+    "schoolsTitle": "Wykształcenie",
+    "extras": {
+      "languages": "Języki",
+      "languagesValue": "polski (ojczysty), angielski (B2)"
+    },
+    "schools": {
+      "university": {
+        "degree": "Informatyka, studia inż.",
+        "school": "Uniwersytet Śląski w Katowicach"
+      },
+      "technikum": {
+        "degree": "Technik informatyk",
+        "school": "PZ2SOMSIT w Oświęcimiu"
+      }
+    },
+    "years": "{years, plural, one {#+ rok} few {#+ lata} many {#+ lat} other {#+ roku}}",
     "commercial": {
-      "value": "1,5 roku",
       "label": "pracy komercyjnej"
     },
     "total": {
-      "value": "6 lat",
-      "label": "programowania, od technikum w 2020"
+      "label": "programowania"
     },
     "jobs": {
       "crococode": {
-        "period": "paź 2025 – obecnie, zdalnie",
-        "description": "Tworzę portal aukcyjny, marketplace, system rezerwacji i panele administracyjne, od interfejsu po backend i wdrożenie. Integruję płatności Stripe, imoje i Wise, buduję kolejki zadań oraz role i uprawnienia."
+        "period": "paź 2025 – obecnie",
+        "place": "zdalnie",
+        "description": "Współtworzę duże aplikacje, m.in. portal aukcyjny, platformę marketplace e-commerce, system rezerwacji, portal z obiektami MICE dla firm, panele administracyjne i systemy integracyjne. Wdrażam systemy płatności (Stripe, imoje i Wise) wraz z obsługą webhooków, buduję systemy ról i uprawnień oraz kolejki zadań. Piszę testy jednostkowe i integracyjne oraz robię code review."
       },
       "biznesport": {
-        "period": "maj – wrz 2025, zdalnie",
-        "description": "Rozwijałem duży portal społecznościowy: komponenty interfejsu na podstawie projektów w Figmie, endpointy REST API i płatności Stripe. Trzy miesiące stażu i miesiąc pracy zakończyły się rekomendacją CEO."
+        "period": "maj – wrz 2025",
+        "place": "zdalnie",
+        "description": "Rozwijałem komercyjny portal społecznościowy podczas trzymiesięcznego stażu i miesiąca pracy. Tworzyłem funkcjonalności i komponenty interfejsu na podstawie projektów w Figmie, budowałem endpointy REST API, integrowałem płatności Stripe i ręcznie testowałem wdrażane funkcje. Współpracę zakończyłem z rekomendacją CEO."
       }
     }
   },
   "projects": {
-    "title": "Projekty po godzinach",
-    "note": "Na zrzutach są przykładowe dane.",
+    "title": "Własne projekty",
+    "note": "Dane prezentowane na zrzutach ekranu są fikcyjne.",
     "others": "Inne projekty",
     "more": "Więcej na GitHubie",
     "code": "Kod",
+    "live": "Strona",
+    "liveOf": "Strona projektu: {name}",
     "codeOf": "Kod na GitHubie: {name}",
     "enlarge": "Powiększ: {name}",
     "previous": "Poprzedni projekt",
@@ -56,7 +75,7 @@
     "items": {
       "plan-node": {
         "name": "PlanNode",
-        "description": "Moja praca inżynierska, wciąż rozwijana. Zespół zarządza w niej projektami i zadaniami: tablica Kanban i lista, zaproszenia e-mail, cztery role w workspace, komentarze i powiadomienia w czasie rzeczywistym.",
+        "description": "Moja praca inżynierska – system do zarządzania projektami i koordynacji pracy zespołu w czasie rzeczywistym. Pozwala organizować zadania na liście i tablicy Kanban, zapraszać członków i nadawać im odpowiednie role oraz śledzić postęp prac. Oferuje też historię zmian, komentarze do zadań i powiadomienia.",
         "shots": {
           "board": "Tablica Kanban",
           "task": "Edycja zadania",
@@ -67,7 +86,7 @@
       },
       "my-money": {
         "name": "MyMoney",
-        "description": "Finanse osobiste zrobione pod moje potrzeby: konta, transakcje, pożyczki, inwestycje i miesięczna analiza oszczędności. Własny serwer MCP pozwala dodawać transakcje z poziomu asystenta AI.",
+        "description": "Aplikacja do finansów osobistych zrobiona pod własne potrzeby – konta, transakcje, pożyczki, inwestycje i analizy. Ponadto własny serwer MCP, który pozwala dodawać transakcje z poziomu asystenta AI.",
         "shots": {
           "dashboard": "Pulpit z majątkiem netto",
           "analysis": "Analiza miesięczna",
@@ -78,7 +97,7 @@
       },
       "roulette": {
         "name": "Ruletka",
-        "description": "Gra z trójwymiarowym kołem w Three.js.",
+        "description": "Ruletka 3D z różnymi trybami, statystykami i rankingiem.",
         "shots": {
           "game": "Gra ze statystykami sesji",
           "start": "Ekran startowy",
@@ -86,35 +105,22 @@
           "modes": "Tryby gry"
         }
       },
-      "your-movies": {
-        "name": "Your Movies",
-        "description": "Wyszukiwarka filmów i seriali.",
-        "shots": {
-          "list": "Lista filmów"
-        }
-      },
       "next-job": {
         "name": "NextJOB",
-        "description": "Portal z ofertami pracy.",
+        "description": "Portal pracy z wyszukiwarką ofert dla kandydatów i panelem dla pracodawców.",
         "shots": {
           "offers": "Oferty z filtrami"
         }
       },
-      "money-mate-v2": {
-        "name": "MoneyMate v2",
-        "description": "Budżet domowy przepisany na Nuxt.",
-        "shots": {
-          "transactions": "Lista transakcji"
-        }
-      },
       "here-i-am": {
         "name": "Here I Am",
-        "description": "Klaszczesz, a telefon włącza alarm.",
+        "description": "Aplikacja mobilna, która po klaśnięciu włącza alarm, żeby łatwo znaleźć telefon.",
         "shots": {
           "screens": "Trzy ekrany aplikacji"
         }
       }
-    }
+    },
+    "gallery": "Galeria: {name}"
   },
   "skills": {
     "title": "Umiejętności",
@@ -126,10 +132,34 @@
   },
   "contact": {
     "title": "Porozmawiajmy",
-    "text": "Jestem otwarty na propozycje i chętnie pogadam o ciekawych projektach.",
+    "text": "Jestem otwarty na propozycje i chętnie porozmawiam o ciekawych projektach i możliwościach współpracy.",
     "write": "Napisz maila",
-    "copy": "Skopiuj",
+    "copy": "Kopiuj",
     "copied": "Skopiowano",
-    "copyFailed": "Zaznacz adres"
+    "copyFailed": "Zaznacz adres",
+    "copyLabel": "Kopiuj adres e-mail",
+    "copiedStatus": "Skopiowano adres e-mail",
+    "copyFailedStatus": "Nie udało się skopiować – zaznacz adres ręcznie"
+  },
+  "motion": {
+    "pause": "Zatrzymaj animacje",
+    "resume": "Wznów animacje"
+  },
+  "links": {
+    "newTab": "(otwiera się w nowej karcie)"
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony",
+    "text": "Ten adres nigdzie nie prowadzi. Może link jest nieaktualny albo zawiera literówkę.",
+    "home": "Wróć na stronę główną"
+  },
+  "error": {
+    "title": "Coś poszło nie tak",
+    "text": "Strona napotkała błąd. Spróbuj ponownie albo odśwież stronę.",
+    "retry": "Spróbuj ponownie"
+  },
+  "belt": {
+    "previous": "Poprzednie umiejętności: {group}",
+    "next": "Następne umiejętności: {group}"
   }
 }

@@ -1,8 +1,8 @@
-import type { ReactNode, SVGProps } from "react";
+import type { ReactNode } from "react";
+// Imported, not in public/: the URL gets a content hash and can be cached for good
+import sprite from "@/images/tech-icons.svg";
 
-type IconProps = SVGProps<SVGSVGElement>;
-
-function LineIcon({ children, ...props }: IconProps & { children: ReactNode }) {
+function LineIcon({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -13,7 +13,6 @@ function LineIcon({ children, ...props }: IconProps & { children: ReactNode }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      {...props}
     >
       {children}
     </svg>
@@ -25,6 +24,16 @@ export function MailIcon() {
     <LineIcon>
       <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
       <rect x="2" y="4" width="20" height="16" rx="2" />
+    </LineIcon>
+  );
+}
+
+export function GlobeIcon() {
+  return (
+    <LineIcon>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
     </LineIcon>
   );
 }
@@ -42,6 +51,30 @@ export function CheckIcon() {
   return (
     <LineIcon>
       <path d="M20 6 9 17l-5-5" />
+    </LineIcon>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <LineIcon>
+      <path d="M18 6 6 18M6 6l12 12" />
+    </LineIcon>
+  );
+}
+
+export function PauseIcon() {
+  return (
+    <LineIcon>
+      <path d="M9 5v14M15 5v14" />
+    </LineIcon>
+  );
+}
+
+export function PlayIcon() {
+  return (
+    <LineIcon>
+      <path d="M8 5.5v13l10.5-6.5z" />
     </LineIcon>
   );
 }
@@ -70,7 +103,6 @@ export function StarBullet() {
   );
 }
 
-/** Strzałka w kształcie komety: ogon i gwiazda. */
 export function CometArrow({ long = false }: { long?: boolean }) {
   return long ? (
     <svg viewBox="0 0 72 22" className="comet" aria-hidden>
@@ -85,7 +117,6 @@ export function CometArrow({ long = false }: { long?: boolean }) {
   );
 }
 
-/** Strzałka na skos: link otwiera się w nowej karcie. */
 export function ExternalArrow() {
   return (
     <svg viewBox="0 0 16 16" className="arrow-out" aria-hidden>
@@ -95,11 +126,10 @@ export function ExternalArrow() {
   );
 }
 
-/** Logo technologii z public/tech-icons.svg */
 export function TechIcon({ id }: { id: string }) {
   return (
     <svg aria-hidden>
-      <use href={`/tech-icons.svg#${id}`} />
+      <use href={`${sprite.src}#${id}`} />
     </svg>
   );
 }

@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { contact } from "@/data/contact";
+import ExternalLink from "../external-link";
 import { GithubIcon, LinkedinIcon, MailIcon } from "../icons";
 import CopyMail from "./copy-mail";
 
-/** Mail w środku, reszta krąży dookoła. Ruch i wymiary są w contact.css. */
 export default function ContactOrbit() {
   const t = useTranslations("contact");
   const orbit = useRef<HTMLDivElement>(null);
@@ -28,7 +28,7 @@ export default function ContactOrbit() {
       <a
         className="orbit-item orbit-item--sun"
         href={`mailto:${contact.mail}`}
-        style={{ "--accent": "#a78bff" }}
+        style={{ "--accent": "var(--violet-light)" }}
       >
         <i>
           <MailIcon />
@@ -40,38 +40,35 @@ export default function ContactOrbit() {
         <CopyMail />
       </Arm>
       <Arm ring="far" start={207}>
-        <a
+        <ExternalLink
           className="orbit-item"
           href={contact.github}
-          target="_blank"
-          rel="noopener"
           style={{ "--accent": "#f29ad9" }}
         >
           <i>
             <GithubIcon />
           </i>
           <b>GitHub</b>
-        </a>
+        </ExternalLink>
       </Arm>
-      <Arm ring="far" start={27}>
-        <a
-          className="orbit-item"
-          href={contact.linkedin || undefined}
-          target="_blank"
-          rel="noopener"
-          style={{ "--accent": "#6ea8ff" }}
-        >
-          <i>
-            <LinkedinIcon />
-          </i>
-          <b>LinkedIn</b>
-        </a>
-      </Arm>
+      {contact.linkedin && (
+        <Arm ring="far" start={27}>
+          <ExternalLink
+            className="orbit-item"
+            href={contact.linkedin}
+            style={{ "--accent": "#6ea8ff" }}
+          >
+            <i>
+              <LinkedinIcon />
+            </i>
+            <b>LinkedIn</b>
+          </ExternalLink>
+        </Arm>
+      )}
     </div>
   );
 }
 
-/** Ramię orbity; `start` to kąt początkowy w stopniach (0 = prawa strona). */
 function Arm({
   ring,
   start,

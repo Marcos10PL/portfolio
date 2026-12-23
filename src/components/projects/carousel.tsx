@@ -1,9 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { contact } from "@/data/contact";
 import type { Project } from "@/data/projects";
-import { CometArrow, ExternalArrow, GithubIcon } from "../icons";
+import ExternalLink from "../external-link";
+import { CometArrow, GithubIcon } from "../icons";
 import CodeLink from "./code-link";
 import { useGallery } from "./gallery";
 import Shot from "./shot";
@@ -17,28 +19,52 @@ export default function Carousel({ projects }: { projects: Project[] }) {
   const { open } = useGallery();
   const { track, move, goTo, isActive } = useLoopScroll(projects.length);
 
+  // Warm up lazy images after load, or they decode mid-scroll and stutter on phones
+  useEffect(() => {
+    const connection = (navigator as { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData) return;
+    let idle: ReturnType<typeof setTimeout>;
+    const warm = () => {
+      // Safari has no requestIdleCallback
+      idle = setTimeout(() => {
+        for (const image of track.current?.querySelectorAll<HTMLImageElement>(
+          "article:not([aria-hidden]) img",
+        ) ?? []) {
+          image.loading = "eager";
+          image.decode().catch(() => {});
+        }
+      }, 400);
+    };
+    if (document.readyState === "complete") warm();
+    else addEventListener("load", warm, { once: true });
+    return () => {
+      removeEventListener("load", warm);
+      clearTimeout(idle);
+    };
+  }, [track]);
+
   return (
     <>
       <div
         ref={track}
         className="carousel"
         data-trail-gap
-        data-sky-carousel
         tabIndex={0}
-        role="region"
+        role="group"
         aria-label={t("others")}
-        onKeyDown={e => {
+        onKeyDown={(e) => {
           const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
           if (!by) return;
           e.preventDefault();
           move(by);
         }}
       >
-        {COPIES.flatMap(copy =>
+        {COPIES.flatMap((copy) =>
           projects.map((project, i) => {
             const { id, stack } = project;
             const index = copy * projects.length + i;
-            // Kopie są tylko dla oka: czytniki i klawisz Tab widzą środkową
+            // Copies are decorative: screen readers and Tab only see the middle one
             const hidden = copy !== MIDDLE;
             const tabIndex = hidden ? -1 : undefined;
             return (
@@ -47,13 +73,18 @@ export default function Carousel({ projects }: { projects: Project[] }) {
                 id={hidden ? undefined : id}
                 className="carousel-card"
                 aria-hidden={hidden || undefined}
+                // Side cards are too faint to work in: focus centers one
+                onFocus={() => isActive(index) || goTo(index)}
               >
                 <Shot
                   project={project}
                   sizes="(max-width: 900px) 80vw, 720px"
                   tabIndex={tabIndex}
-                  onClick={() =>
-                    isActive(index) ? open(project) : goTo(index)
+                  // The keyboard (detail 0) already focused it into the middle, so it opens
+                  onClick={(e) =>
+                    isActive(index) || e.detail === 0
+                      ? open(project)
+                      : goTo(index)
                   }
                 />
                 <h3>{t(`items.${id}.name`)}</h3>
@@ -74,16 +105,10 @@ export default function Carousel({ projects }: { projects: Project[] }) {
         >
           <CometArrow long />
         </button>
-        <a
-          className="button"
-          href={contact.github}
-          target="_blank"
-          rel="noopener"
-        >
+        <ExternalLink className="button" href={contact.github} arrow>
           <GithubIcon />
           <span>{t("more")}</span>
-          <ExternalArrow />
-        </a>
+        </ExternalLink>
         <button
           className="carousel-arrow"
           onClick={() => move(1)}

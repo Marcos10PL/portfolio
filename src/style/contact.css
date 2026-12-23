@@ -2,8 +2,9 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100svh;
-  overflow-x: clip; /* krążące ikony nie mogą poszerzać strony na telefonie */
+  min-height: calc(100svh - var(--footer-space));
+  padding-bottom: 0;
+  overflow-x: clip;
 }
 
 .contact-grid {
@@ -13,7 +14,7 @@
   align-items: start;
   justify-items: start;
   margin-block: auto;
-  padding-bottom: 34px;
+  padding-bottom: 2.125rem;
 }
 
 .contact-grid > * {
@@ -29,48 +30,54 @@
 .contact-text {
   grid-row: 3;
   max-width: 36ch;
-  margin-top: 26px;
-  font-size: 19px;
+  margin-top: 1.625rem;
+  font-size: 1.1875rem;
 }
 
 .contact-mail {
   grid-row: 4;
   display: inline-block;
-  margin-top: 22px;
-  padding-bottom: 8px;
+  margin-top: 1.375rem;
+  padding-bottom: 0.5rem;
   color: var(--lavender);
-  font: 400 clamp(30px, 4.2vw, 56px) / 1.15 var(--font-hand);
-  background: linear-gradient(90deg, var(--violet), var(--cyan)) 100% 100% / 0
-    3px no-repeat;
+  font: 400 clamp(1.875rem, 4.2vw, 3.5rem) / 1.15 var(--font-hand);
+  overflow-wrap: anywhere;
   transition:
-    background-size 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
     color 0.25s,
     text-shadow 0.25s;
 }
 
 .contact-mail:is(:hover, :focus-visible) {
-  background-size: 100% 3px;
   color: #fff;
   text-shadow: 0 0 26px var(--violet);
 }
 
-/* Bez WebGL nie ma smugi, która podkreśla adres, więc kreska jest od razu */
-[data-sky="off"] .contact-mail {
-  background-size: 100% 3px;
+.contact-mail.is-reached {
+  animation: mail-flash 1.4s ease-out;
 }
 
-.contact-footer {
-  width: 100%;
-  max-width: var(--page);
-  margin: auto;
-  padding-top: 28px;
+@keyframes mail-flash {
+  20% {
+    color: #fff;
+    text-shadow: 0 0 26px var(--violet);
+  }
+}
+
+/* --footer-space: the footer's whole height, so contact + footer fill one screen */
+:root {
+  --footer-bottom: clamp(4.5rem, 10vw, 8.75rem);
+  --footer-space: calc(1.75rem + 1.5rem + var(--footer-bottom));
+}
+
+.site-footer {
+  padding: 1.75rem max(var(--gutter), calc((100% - var(--page)) / 2))
+    var(--footer-bottom);
   color: var(--soft);
-  font-size: 15px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-/* ---------- Orbita: mail w środku, dookoła kopiowanie, GitHub i LinkedIn ----------
-   Wszystkie wymiary to wielokrotności --u, czyli „piksela projektu".
-   Promień zewnętrznego okręgu czyta też lib/space/trail.ts, bo smuga po nim leci. */
+/* Sizes are multiples of --u; lib/space/trail.ts reads the outer ring radius */
 
 .contact-orbit {
   --u: clamp(0.6px, min(100vw / 1383, 100vh / 800), 1.1px);
@@ -105,15 +112,13 @@
   --radius: var(--near);
 }
 
-/* Najechanie gdziekolwiek w okręgu zatrzymuje ruch */
 .orbit-ring--far {
   --radius: var(--far);
-  border-color: #a78bff66;
+  border-color: color-mix(in srgb, var(--violet-light) 40%, transparent);
   pointer-events: auto;
 }
 
-/* Ramię obraca się wokół środka, a przycisk na jego końcu tyle samo w drugą stronę,
-   dzięki czemu ikona i podpis zawsze stoją prosto. */
+/* The button counter-rotates, so the icon and label stay upright */
 .orbit-arm {
   position: absolute;
   left: 50%;
@@ -142,7 +147,6 @@
   animation: orbit-upright var(--lap) linear infinite;
 }
 
-/* Stoi pod kursorem, przy obsłudze z klawiatury i dopóki nie widać jej na ekranie */
 .contact-orbit:is(:hover, :focus-within, :not(.is-visible))
   :is(.orbit-arm, .orbit-arm > *) {
   animation-play-state: paused;
@@ -175,7 +179,7 @@
   height: var(--disc-size);
   border-radius: 50%;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   pointer-events: auto;
 }
 
@@ -201,6 +205,15 @@
   height: 42%;
 }
 
+.orbit-item--copy {
+  --disc-size: calc(var(--far-disc) * 0.85);
+}
+
+.orbit-item--copy .icon {
+  width: 38%;
+  height: 38%;
+}
+
 .orbit-item:hover i {
   scale: 1.14;
   box-shadow: 0 0 46px 0 var(--accent);
@@ -209,18 +222,25 @@
 .orbit-item b {
   position: absolute;
   left: 50%;
-  top: calc(100% + 7px);
+  top: calc(100% + 0.4375rem);
   translate: -50% 0;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000)
     drop-shadow(0 0 4px #000);
 }
 
+/* After .orbit-item b (same specificity) */
+.orbit-item--copy b {
+  top: calc(100% + 0.0625rem);
+}
+
+/* Disc and label are centered together, so the disc moves up by half the label height */
 .orbit-item--sun {
   --disc-size: var(--sun);
+  --sun-label: 2.25rem;
   left: calc(50% - var(--sun) / 2);
-  top: calc(50% - var(--sun) / 2);
+  top: calc(50% - var(--sun) / 2 - var(--sun-label) / 2);
 }
 
 .orbit-item--sun i {
@@ -235,7 +255,7 @@
 }
 
 .orbit-item--sun b {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .orbit-item.is-copied {
@@ -252,36 +272,36 @@
   }
 }
 
-@media (max-height: 800px) and (min-width: 821px) {
+@media (max-height: 50em) and (min-width: 51.3125em) {
+  :root {
+    --footer-bottom: 1.75rem;
+  }
+
   .contact {
-    padding-top: 104px;
-    padding-bottom: 28px;
+    padding-top: 6.5rem;
   }
 
   .contact-text {
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
 
   .contact-mail {
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .contact-grid {
     display: block;
   }
 
   .contact-text {
-    margin-top: 20px;
-  }
-
-  .contact-mail.is-underlined {
-    background-size: 100% 3px;
+    margin-top: 1.25rem;
   }
 
   .contact-orbit {
-    --u: min(100vw / 390, 1.25px);
+    /* 410, not 390: the far ring's labels stay on a 320px screen */
+    --u: min(100vw / 410, 1.25px);
     --sun: calc(84 * var(--u));
     --near: calc(98 * var(--u));
     --far: calc(150 * var(--u));
@@ -291,10 +311,14 @@
   }
 
   .orbit-item b {
-    font-size: 14.5px;
+    font-size: 0.90625rem;
+  }
+
+  .orbit-item--sun {
+    --sun-label: 1.875rem;
   }
 
   .orbit-item--sun b {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }

@@ -17,7 +17,6 @@ export default function Skills() {
               className="skill-group"
               style={{ "--accent": color }}
             >
-              <h3>{t(`groups.${key}`)}</h3>
               <SkillOrbit
                 label={t(`groups.${key}`)}
                 color={color}

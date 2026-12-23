@@ -1,4 +1,6 @@
+import { onDrift } from "./drift";
 import { wireHeadings } from "./headings";
+import { startReveal } from "./reveal";
 import { sampleName } from "./letters";
 import {
   dustFragment,
@@ -9,67 +11,81 @@ import {
 } from "./shaders";
 import { buildTrail, lengthAtScroll, pointAt, type Trail } from "./trail";
 import { createBuffer, createProgram } from "./webgl";
+import { clamp, mix } from "../math";
+import { isStill, onMotionChange } from "../motion";
 
 type Layers = {
   canvas: HTMLCanvasElement;
+  starCanvas: HTMLCanvasElement;
   wires: SVGSVGElement;
-  /** Gwiazda na czele smugi. */
   lead: HTMLElement;
   logoSrc: string;
 };
 
-// Imię składa się z gwiazd tylko raz, a nie po każdej zmianie języka
+// The name assembles from stars only once, not after every language switch
 let introPlayed = false;
+const DUST_MAX = 36000;
+const STAR_MAX = 1100;
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.max(min, Math.min(max, value));
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-/**
- * Uruchamia całe niebo: gwiazdy w tle, imię z pyłu i smugę, która leci za
- * przewijaniem. Zwraca funkcję, która po wszystkim sprząta.
- *
- * Stan widoczny dla CSS-u jest w <html data-sky>:
- *   "off" - brak WebGL, "lit" - imię rysują gwiazdy, więc litery są przezroczyste
- */
-export function startSky({ canvas, wires, lead, logoSrc }: Layers) {
+/** CSS reads <html data-sky>: "off" | "lit" (stars draw the name) | "wait" (boot.ts). */
+export function startSky({ canvas, starCanvas, wires, lead, logoSrc }: Layers) {
   const root = document.documentElement;
-  const context = canvas.getContext("webgl", {
+  // low-power: dual-GPU laptops don't wake the discrete GPU for a background
+  const flags = {
     antialias: false,
+    depth: false,
+    stencil: false,
+    powerPreference: "low-power",
+  } as const;
+  const context = canvas.getContext("webgl", { ...flags });
+  const starContext = starCanvas.getContext("webgl", {
+    ...flags,
     alpha: false,
   });
-  if (!context) {
+  const name = document.querySelector<HTMLElement>('[data-trail="name"]');
+  if (!context || !starContext || !name) {
     root.dataset.sky = "off";
     return () => delete root.dataset.sky;
   }
   const gl = context;
+  const sgl = starContext;
+  const nameEl = name;
 
-  // Jeden sygnał odpina naraz wszystkie nasłuchy
   const stop = new AbortController();
   const { signal } = stop;
 
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const small = innerWidth <= 820;
-  const dustCount = small ? 14000 : 36000;
-  const starCount = small ? 500 : 1100;
+  let still = isStill();
+  let small = false;
+  let dustCount = 0;
+  let starCount = 0;
+  // Every 6th particle also glows; phones every 10th once the name is the trail
+  let fullGlow = 0;
+  let trailGlow = 0;
+  let pixel = 1;
+  let trailWidth = 0;
+  function pickSizes() {
+    small = innerWidth <= 820;
+    dustCount = small ? 14000 : DUST_MAX;
+    starCount = small ? 500 : STAR_MAX;
+    fullGlow = dustCount / 6;
+    trailGlow = small ? dustCount / 10 : fullGlow;
+    pixel = small ? 0.95 : 1.25;
+    trailWidth = small ? 0.035 : 0.06;
+  }
+  pickSizes();
 
-  const nameEl = document.querySelector<HTMLElement>('[data-trail="name"]')!;
-  const mailEl = document.querySelector<HTMLElement>('[data-trail="mail"]')!;
-  const carousel = document.querySelector<HTMLElement>("[data-sky-carousel]")!;
-
-  /* ---------- Bufory ---------- */
+  const mailEl = document.querySelector<HTMLElement>('[data-trail="mail"]');
+  let arrived = false;
 
   const dust = createProgram(gl, dustVertex, dustFragment);
-  const stars = createProgram(gl, starVertex, starFragment);
-  const seedBuffer = createBuffer(
-    gl,
-    Float32Array.from({ length: dustCount * 4 }, Math.random),
-  );
-  const starBuffer = createBuffer(gl, scatterStars(starCount));
+  const stars = createProgram(sgl, starVertex, starFragment);
+  const seeds = new Float32Array(DUST_MAX * 4);
+  for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
+  const seedBuffer = createBuffer(gl, seeds);
+  const starBuffer = createBuffer(sgl, scatterStars(STAR_MAX));
   let nameBuffer: WebGLBuffer | null = null;
-
-  /* ---------- Stan ---------- */
 
   let width = 0;
   let height = 0;
@@ -78,121 +94,203 @@ export function startSky({ canvas, wires, lead, logoSrc }: Layers) {
 
   let trail: Trail | null = null;
   let lightHeadings: (head: number) => void = () => {};
+  let reveal: ReturnType<typeof startReveal> | null = null;
+  let revealEnded = false;
+  const revealStop = new AbortController();
+  signal.addEventListener("abort", () => revealStop.abort());
+  function endReveal() {
+    revealEnded = true;
+    revealStop.abort();
+    reveal = null;
+  }
   let nameSize = 1;
-  /** Gdzie na trasie jest teraz głowa smugi. */
   let head = 0;
   const trailPoints = new Float32Array(TRAIL_POINTS * 2);
   const trailCalm = new Float32Array(TRAIL_POINTS);
 
-  const mouse = [9, 9]; // daleko poza ekranem
+  const mouse = [9, 9]; // far off-screen
   const starOffset = [0, 0];
-  const starVelocity = [0, 0];
-  let boom = 0;
+  let starSpeed = 0;
   let lastScroll = scrollY;
-  let lastSlide = carousel.scrollLeft;
+  let drift = 0;
   let lastTime = 0;
   let introStart = 0;
   let frameId = 0;
+  const pace = createPace();
+  /** Scroll or pointer input; after 2s without any the loop drops to ~30 fps. */
+  let lastInput = performance.now();
+  let lastDrawn = 0;
+  const drawnStars = { x: NaN, y: NaN, lines: false };
+  let leadStyle = "";
 
+  /** Height is 100lvh, so the phone URL bar doesn't reset the canvas. */
   function resize() {
-    ratio = Math.min(devicePixelRatio || 1, 1.75);
+    const newHeight = largeViewportHeight();
+    // At most ~4M pixels per canvas, so big high-DPI screens don't fill 11M each
+    const newRatio = Math.min(
+      devicePixelRatio || 1,
+      1.75,
+      Math.sqrt(4e6 / (innerWidth * newHeight)),
+    );
+    if (innerWidth === width && newHeight === height && newRatio === ratio) {
+      return false;
+    }
+    ratio = newRatio;
     width = innerWidth;
-    height = innerHeight;
+    height = newHeight;
     aspect = width / height;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    for (const [element, context] of [
+      [canvas, gl],
+      [starCanvas, sgl],
+    ] as const) {
+      element.width = width * ratio;
+      element.height = height * ratio;
+      element.style.height = `${height}px`;
+      context.viewport(0, 0, element.width, element.height);
+    }
+    drawnStars.x = NaN;
+    return true;
   }
 
-  /** Po zmianie układu strony: litery i trasa liczą się od nowa. */
   function measure() {
+    if (lost) return;
+    measuredFor = layoutKey();
     const fontSize = parseFloat(getComputedStyle(nameEl).fontSize);
     nameSize = clamp(fontSize / 200, 0.46, 0.74);
-    if (nameBuffer) gl.deleteBuffer(nameBuffer);
-    nameBuffer = createBuffer(gl, sampleName(nameEl, logo, dustCount));
+    pickSizes();
+    drawnStars.x = NaN;
+    // Sampling the letters is slow: only when the name itself changed
+    const box = nameEl.getBoundingClientRect();
+    const nameKey = [
+      root.lang,
+      fontSize,
+      box.width,
+      box.height,
+      dustCount,
+    ].join();
+    if (nameKey !== sampledFor) {
+      sampledFor = nameKey;
+      if (nameBuffer) gl.deleteBuffer(nameBuffer);
+      nameBuffer = createBuffer(gl, sampleName(nameEl, logo, dustCount));
+    }
 
+    // Hidden content is measured where it will end up, not where it slides in from
+    root.dataset.measuring = "";
     trail = buildTrail();
-    lightHeadings = wireHeadings(wires, trail?.gates ?? []);
+    delete root.dataset.measuring;
+    if (!still && !revealEnded) reveal ??= startReveal(revealStop.signal);
+    if (!trail) reveal?.lightAll();
+    lightHeadings = wireHeadings(wires, trail?.gates ?? [], (heading) =>
+      reveal?.light(heading),
+    );
     root.dataset.sky = "lit";
     requestFrame();
   }
 
-  /* ---------- Klatka ---------- */
-
-  function moveTrail(trail: Trail, morph: number, dt: number) {
-    const target = lengthAtScroll(trail, scrollY + height * 0.7);
-    // Po skoku z menu nie lecimy przez całą stronę, tylko ostatni kawałek
+  function moveTrail(trail: Trail, morph: number, dt: number, sy: number) {
+    const target = lengthAtScroll(trail, sy + height * 0.7);
+    // After a menu jump, fly only the last stretch, not across the whole page
     const gap = target - head;
     if (Math.abs(gap) > height * 2.5) {
       head = target - Math.sign(gap) * height * 1.2;
     }
     head += (target - head) * (1 - Math.exp(-dt * 5));
+    if (!Number.isFinite(head)) head = target;
 
-    // Przy kontakcie smuga się wydłuża, żeby objąć i orbitę, i podkreślenie
     const normal = Math.max(700, height * 1.25);
     const afterTitle = head - trail.gates[trail.gates.length - 1].exit;
-    const stretched = innerWidth > 900 ? afterTitle * 1.08 : 0;
+    const stretched = trail.twoColumns ? afterTitle * 1.08 : 0;
     const visible = Math.min(head, Math.max(normal, stretched));
 
     for (let i = 0; i < TRAIL_POINTS; i++) {
       const p = pointAt(trail, head - visible * (1 - i / (TRAIL_POINTS - 1)));
       trailPoints[i * 2] = ((p.x / width) * 2 - 1) * aspect;
-      trailPoints[i * 2 + 1] = 1 - ((p.y - scrollY) / height) * 2;
+      trailPoints[i * 2 + 1] = 1 - ((p.y - sy) / height) * 2;
       trailCalm[i] = p.calm;
     }
 
     lightHeadings(still ? Infinity : head);
-    mailEl.classList.toggle(
-      "is-underlined",
-      still || head > trail.underline[0],
-    );
+
+    const end = trail.points[trail.points.length - 1].length;
+    if (!arrived && head > end - 30) {
+      arrived = true;
+      mailEl?.classList.add("is-reached");
+    } else if (arrived && head < end - 150) {
+      arrived = false;
+      mailEl?.classList.remove("is-reached");
+    }
 
     const tip = pointAt(trail, head);
-    lead.style.opacity = String(Math.max(0, (morph - 0.75) * 4));
-    lead.style.transform = `translate(${tip.x.toFixed(1)}px, ${(tip.y - scrollY).toFixed(1)}px) scale(${small ? 0.75 : 1})`;
+    const opacity = Math.max(0, (morph - 0.75) * 4).toFixed(2);
+    const style = `translate(${tip.x.toFixed(1)}px, ${tip.y.toFixed(1)}px) scale(${small ? 0.75 : 1})`;
+    if (opacity + style !== leadStyle) {
+      leadStyle = opacity + style;
+      lead.style.opacity = opacity;
+      lead.style.transform = style;
+    }
 
     return (visible / normal) * (small ? 1.5 : 1);
   }
 
-  function moveStars(dt: number) {
-    const dy = scrollY - lastScroll;
-    let dx = carousel.scrollLeft - lastSlide;
-    // Karuzela czasem przeskakuje niewidocznie o całą kopię listy. To nie jest ruch.
-    if (Math.abs(dx) > carousel.scrollWidth / 4) dx = 0;
-    lastScroll = scrollY;
-    lastSlide = carousel.scrollLeft;
+  function moveStars(dt: number, sy: number) {
+    const dy = sy - lastScroll;
+    const dx = drift;
+    drift = 0;
+    lastScroll = sy;
     if (still) return;
 
     starOffset[0] += (dx / width) * 1.6 + dt * 0.006;
     starOffset[1] -= (dy / height) * 0.25;
     const speed = clamp((dx / width) * 18, -1.6, 1.6);
-    starVelocity[0] += (speed - starVelocity[0]) * 0.22;
-    boom *= Math.pow(0.06, dt);
+    starSpeed += (speed - starSpeed) * 0.22;
   }
 
   function drawStars() {
+    const lines = Math.abs(starSpeed) > 0.004;
+    const px = (a: number, b: number, size: number) =>
+      Math.abs(a - b) * size * ratio * 0.5;
+    if (
+      !lines &&
+      !drawnStars.lines &&
+      px(starOffset[0], drawnStars.x, width) < 0.33 &&
+      px(starOffset[1], drawnStars.y, height) < 0.33
+    ) {
+      return;
+    }
+    drawnStars.x = starOffset[0];
+    drawnStars.y = starOffset[1];
+    drawnStars.lines = lines;
+
+    sgl.clearColor(0, 0, 0, 1);
+    sgl.clear(sgl.COLOR_BUFFER_BIT);
+    sgl.enable(sgl.BLEND);
+    sgl.blendFunc(sgl.ONE, sgl.ONE);
     stars.use();
     stars.attribute("a", starBuffer, 4);
-    gl.uniform2f(stars.uniform("offset"), starOffset[0], starOffset[1]);
-    gl.uniform1f(stars.uniform("pixel"), ratio);
-    gl.uniform2f(stars.uniform("velocity"), 0, 0);
-    gl.drawArrays(gl.POINTS, 0, starCount * 2);
+    sgl.uniform2f(stars.uniform("offset"), starOffset[0], starOffset[1]);
+    sgl.uniform1f(stars.uniform("pixel"), ratio);
+    sgl.uniform2f(stars.uniform("velocity"), 0, 0);
+    sgl.drawArrays(sgl.POINTS, 0, starCount * 2);
 
-    if (Math.abs(starVelocity[0]) > 0.004) {
-      gl.uniform2f(stars.uniform("velocity"), starVelocity[0], starVelocity[1]);
-      gl.drawArrays(gl.LINES, 0, starCount * 2);
+    if (lines) {
+      sgl.uniform2f(stars.uniform("velocity"), starSpeed, 0);
+      sgl.drawArrays(sgl.LINES, 0, starCount * 2);
     }
   }
 
-  function drawDust(time: number, dt: number) {
+  function drawDust(time: number, dt: number, sy: number) {
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     if (!nameBuffer) return;
-    // 0: imię, 1: smuga. Zmienia się przez pierwszą połowę ekranu przewijania.
-    const morph = still ? 0 : clamp((scrollY - 8) / (height * 0.5), 0, 1);
-    const density = trail ? moveTrail(trail, morph, dt) : 0;
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    // 0: name, 1: trail; changes over the first half screen of scrolling
+    const morph = still ? 0 : clamp((sy - 8) / (height * 0.5), 0, 1);
+    const density = trail ? moveTrail(trail, morph, dt, sy) : 0;
     const intro = introPlayed
       ? 0
-      : Math.pow(Math.max(0, 1 - (time - introStart) / 2.2), 3) * 1.6;
-    if (time - introStart > 2.2) introPlayed = true;
+      : Math.pow(Math.max(0, 1 - (lastTime - introStart) / 2.2), 3) * 1.6;
+    if (lastTime - introStart > 2.2) introPlayed = true;
 
     dust.use();
     dust.attribute("a", nameBuffer, 3);
@@ -200,43 +298,50 @@ export function startSky({ canvas, wires, lead, logoSrc }: Layers) {
     gl.uniform2fv(dust.uniform("P[0]"), trailPoints);
     gl.uniform1fv(dust.uniform("Q[0]"), trailCalm);
     gl.uniform2f(dust.uniform("mouse"), mouse[0], mouse[1]);
-    const values = {
-      morph,
-      time,
-      aspect,
-      boom,
-      intro: still ? 0 : intro,
-      density,
-      nameSize,
-      nameShift: (scrollY / height) * 2,
-      pixel: ratio * (small ? 0.95 : 1.25),
-      trailWidth: small ? 0.035 : 0.06,
-    };
-    for (const [name, value] of Object.entries(values)) {
+    gl.uniform2f(dust.uniform("view"), width, height);
+    const set = (name: string, value: number) =>
       gl.uniform1f(dust.uniform(name), value);
-    }
+    set("morph", morph);
+    set("time", time);
+    set("aspect", aspect);
+    set("intro", still ? 0 : intro);
+    set("density", density);
+    set("nameSize", nameSize);
+    // Low-DPR screens round tiny dots up to a pixel; phones get bigger dots to match
+    set("nameDot", small && ratio > 1.25 ? 1.25 : 1);
+    set("scroll", sy);
+    set("pixel", ratio * pixel);
+    set("trailWidth", trailWidth);
+    const glowCount = Math.floor(mix(fullGlow, trailGlow, morph));
+    set("glowGain", fullGlow / glowCount);
 
-    // Najpierw ostre punkty, potem część z nich jeszcze raz jako duża poświata
-    gl.uniform1f(dust.uniform("glow"), 0);
+    set("glow", 0);
     gl.drawArrays(gl.POINTS, 0, dustCount);
-    gl.uniform1f(dust.uniform("glow"), 1);
-    gl.drawArrays(gl.POINTS, 0, Math.floor(dustCount / 6));
+    set("glow", 1);
+    gl.drawArrays(gl.POINTS, 0, glowCount);
   }
 
   function frame(now: number) {
     frameId = 0;
-    const time = still ? 0 : now / 1000;
-    const dt = Math.min(0.05, time - lastTime || 0.016);
-    lastTime = time;
-    introStart ||= time;
+    if (lost) return;
+    if (!still && pace.skip(now)) return requestFrame();
+    if (!still && now - lastInput > 2000 && now - lastDrawn < 30) {
+      return requestFrame();
+    }
+    lastDrawn = now;
+    const sy = scrollY; // read once: later reads would force layout after our writes
+    // dt follows the real clock; the shader's time stands still with motion off
+    const clock = now / 1000;
+    const dt = clamp(clock - lastTime || 0.016, 0, 0.05);
+    lastTime = clock;
+    const time = still ? 0 : clock;
+    introStart ||= clock;
 
-    gl.clearColor(0, 0, 0, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE); // światła się dodają
-    moveStars(dt);
+    // Moved to the scroll it was drawn for, so it stays glued to content between frames
+    canvas.style.transform = `translate3d(0, ${sy}px, 0)`;
+    moveStars(dt, sy);
     drawStars();
-    drawDust(time, dt);
+    drawDust(time, dt, sy);
 
     if (!still && !document.hidden) requestFrame();
   }
@@ -245,103 +350,166 @@ export function startSky({ canvas, wires, lead, logoSrc }: Layers) {
     if (!frameId && !signal.aborted) frameId = requestAnimationFrame(frame);
   }
 
-  /* ---------- Zdarzenia ---------- */
-
+  let lost = false;
   let measureTimer: ReturnType<typeof setTimeout>;
+  let measuredFor = "";
+  let sampledFor = "";
+  const layoutKey = () => {
+    const name = nameEl.getBoundingClientRect();
+    return [
+      root.lang,
+      innerWidth,
+      document.body.offsetHeight,
+      name.width,
+      name.height,
+    ].join();
+  };
   const measureSoon = () => {
     clearTimeout(measureTimer);
-    measureTimer = setTimeout(() => nameBuffer && measure(), 130);
-  };
-
-  const aim = (e: MouseEvent) => {
-    mouse[0] = ((e.clientX / width) * 2 - 1) * aspect;
-    mouse[1] = 1 - (e.clientY / height) * 2;
+    measureTimer = setTimeout(() => {
+      if (nameBuffer && layoutKey() !== measuredFor) measure();
+    }, 130);
   };
 
   addEventListener(
     "resize",
     () => {
-      resize();
+      if (!resize()) return; // e.g. only the phone URL bar moved
       requestFrame();
       measureSoon();
     },
     { signal },
   );
   document.addEventListener("visibilitychange", requestFrame, { signal });
+  onDrift((dx) => (drift += dx), signal);
   document.fonts.addEventListener("loadingdone", measureSoon, { signal });
 
-  if (still) {
-    addEventListener("scroll", requestFrame, { signal, passive: true });
-  } else {
-    addEventListener(
-      "pointermove",
-      e => {
-        if (e.pointerType === "mouse") aim(e);
-      },
-      { signal, passive: true },
-    );
-    // Klik w pusty kawałek pierwszego lub ostatniego ekranu rozrzuca gwiazdy
-    for (const area of document.querySelectorAll<HTMLElement>(
-      "[data-sky-click]",
-    )) {
-      area.addEventListener(
-        "click",
-        e => {
-          if ((e.target as Element).closest("a, button")) return;
-          aim(e);
-          boom = 1.1;
-          if ((e as PointerEvent).pointerType !== "mouse") {
-            setTimeout(() => mouse.fill(9), 900);
-          }
-        },
-        { signal },
-      );
+  addEventListener(
+    "scroll",
+    () => {
+      lastInput = performance.now();
+      if (still) requestFrame();
+    },
+    { signal, passive: true },
+  );
+  addEventListener(
+    "pointermove",
+    (e) => {
+      if (still || e.pointerType !== "mouse") return;
+      lastInput = performance.now();
+      mouse[0] = ((e.clientX / width) * 2 - 1) * aspect;
+      mouse[1] = 1 - (e.clientY / height) * 2;
+    },
+    { signal, passive: true },
+  );
+
+  const offMotion = onMotionChange(() => {
+    still = isStill();
+    introPlayed = true; // resuming must not replay the stars gathering
+    if (still) {
+      endReveal();
+      mouse[0] = mouse[1] = 9;
     }
+    lastInput = performance.now();
+    requestFrame();
+  });
+
+  for (const element of [canvas, starCanvas]) {
+    element.addEventListener(
+      "webglcontextlost",
+      () => {
+        lost = true; // measure() must not light the (now invisible) name again
+        root.dataset.sky = "off";
+        endReveal();
+        lightHeadings(Infinity);
+      },
+      { signal },
+    );
   }
 
-  canvas.addEventListener("webglcontextlost", () => delete root.dataset.sky, {
-    signal,
-  });
-
-  // Zdjęcia, fonty i zmiana języka zmieniają wysokość strony, a z nią trasę
-  let pageHeight = 0;
-  const layout = new ResizeObserver(() => {
-    if (document.body.offsetHeight === pageHeight) return;
-    pageHeight = document.body.offsetHeight;
-    measureSoon();
-  });
+  const layout = new ResizeObserver(measureSoon);
   layout.observe(document.body);
-
-  /* ---------- Start: same gwiazdy, a imię po wczytaniu logo i fontów ---------- */
 
   resize();
   requestFrame();
 
   const logo = new Image();
   logo.src = logoSrc;
-  Promise.all([logo.decode(), Promise.race([document.fonts.ready, wait(2500)])])
+  // A refused font load (Brave) only means the fallback font, not sky off
+  const nameFont = `400 1em ${getComputedStyle(nameEl).fontFamily}`;
+  const fontLoaded = Promise.resolve()
+    .then(() => document.fonts.load(nameFont))
+    .catch(() => {});
+  Promise.all([logo.decode(), Promise.race([fontLoaded, wait(2000)])])
     .then(() => {
       if (signal.aborted) return;
       introStart = 0;
       measure();
     })
-    .catch(() => {}); // bez logo zostaje zwykłe, fioletowe imię
+    .catch(() => {
+      if (!signal.aborted) root.dataset.sky = "off";
+    });
 
   return () => {
     stop.abort();
+    offMotion();
     cancelAnimationFrame(frameId);
     clearTimeout(measureTimer);
     layout.disconnect();
     dust.dispose();
     stars.dispose();
-    for (const buffer of [seedBuffer, starBuffer, nameBuffer]) {
-      gl.deleteBuffer(buffer);
-    }
+    for (const buffer of [seedBuffer, nameBuffer]) gl.deleteBuffer(buffer);
+    sgl.deleteBuffer(starBuffer);
+    lvhProbe?.remove();
+    lvhProbe = null;
     delete root.dataset.sky;
   };
 }
 
-/** Każda gwiazda dwa razy, z końcem 0 i 1 (patrz starVertex). */
+/** On 90/120 Hz screens that miss frames: every other frame, steady 60 beats uneven 120. */
+function createPace() {
+  let last = 0;
+  let base = Infinity;
+  let late = 0;
+  let halvedUntil = 0;
+  let next = 0;
+
+  return {
+    skip(now: number) {
+      const gap = now - last;
+      last = now;
+      if (gap > 50) return false;
+      base = Math.min(base * 1.002, gap);
+
+      if (now < halvedUntil) {
+        if (now < next - 2) return true;
+        next = Math.max(next, now - 4) + base * 2;
+        return false;
+      }
+      late = late * 0.95 + (gap > base * 1.5 ? 0.05 : 0);
+      if (late > 0.25 && base < 12) {
+        halvedUntil = now + 8000;
+        late = 0;
+        next = now + base * 2;
+      }
+      return false;
+    },
+  };
+}
+
+let lvhProbe: HTMLElement | null = null;
+
+function largeViewportHeight() {
+  if (!CSS.supports("height", "100lvh")) return innerHeight;
+  if (!lvhProbe) {
+    lvhProbe = document.createElement("div");
+    lvhProbe.style.cssText =
+      "position:fixed;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.append(lvhProbe);
+  }
+  return Math.max(lvhProbe.offsetHeight, innerHeight);
+}
+
 function scatterStars(count: number) {
   const data: number[] = [];
   for (let i = 0; i < count; i++) {

@@ -8,59 +8,76 @@ export default function Hero() {
   const t = useTranslations("home");
 
   return (
-    <section className="hero" id="start" data-sky-click>
+    <section className="hero" id="start">
       <div className="container-page">
-        {/* Zamiast litery M jest logo. Gwiazdy zbierają się dokładnie w tym miejscu. */}
+        {/* Screen readers get the name whole, not "M arek" around the logo */}
         <h1 className="hero-name" data-trail="name">
-          <span>
+          <span className="sr-only">Marek Kramarczyk</span>
+          <span aria-hidden>
             <i className="logo-m" />
-            <span className="sr-only">M</span>arek
+            arek
           </span>{" "}
-          <span>Kramarczyk</span>
+          <span aria-hidden>Kramarczyk</span>
         </h1>
 
         <div className="hero-low">
           <div className="hero-pitch" data-trail="pitch">
             <div>
-              <p className="hero-role">{t("role")}</p>
+              <p className="hero-role" style={{ "--i": 0 }}>
+                {t("role")}
+              </p>
               <ul className="hero-points">
-                {points.map(id => (
-                  <li key={id}>
+                {points.map((id, i) => (
+                  <li key={id} style={{ "--i": i + 1 }}>
                     <a href={`#${id}`}>
                       <StarBullet />
-                      <span>{t(id)}</span>
-                      <CometArrow />
+                      <TailText text={t(id)} />
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
-            <a className="button button--primary" href="#contact">
+            <a
+              className="hero-cta"
+              href="#contact"
+              style={{ "--i": points.length + 1 }}
+            >
               {t("contact")}
+              <CometArrow long />
             </a>
           </div>
 
           <div className="hero-stack" data-trail-gap>
-            <p className="hero-stack-title">{t("stack")}</p>
-            <a
-              className="hero-stack-link"
-              href="#skills"
-              title={t("allSkills")}
+            <p
+              className="hero-stack-title line-label"
+              style={{ "--i": points.length + 2 }}
             >
-              <ul>
-                {favouriteSkills.map(({ name, icon, color }) => (
-                  <li key={name} style={{ "--color": color }}>
-                    <TechIcon id={icon} />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-              <span className="sr-only">{t("allSkills")}</span>
-              <CometArrow />
-            </a>
+              {t("stack")}
+            </p>
+            <ul className="hero-stack-list">
+              {favouriteSkills.map(({ name, icon, color }, i) => (
+                <li key={name} style={{ "--color": color, "--i": i }}>
+                  <TechIcon id={icon} />
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function TailText({ text }: { text: string }) {
+  const cut = text.lastIndexOf(" ") + 1;
+  return (
+    <span>
+      {text.slice(0, cut)}
+      <span className="hero-point-tail">
+        {text.slice(cut)}
+        <CometArrow />
+      </span>
+    </span>
   );
 }

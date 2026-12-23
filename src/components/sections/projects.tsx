@@ -13,7 +13,7 @@ export default function Projects() {
       <div className="container-page">
         <TrailHeading from="right">{t("title")}</TrailHeading>
         <p className="projects-note">{t("note")}</p>
-        <GalleryProvider projects={[...bigProjects, ...otherProjects]}>
+        <GalleryProvider>
           <BigProjects projects={bigProjects} />
           <TrailHeading align="center" from="right">
             {t("others")}

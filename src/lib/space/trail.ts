@@ -1,16 +1,6 @@
-/**
- * TRASA SMUGI
- *
- * Trasa to długa lista punktów we współrzędnych dokumentu. Prowadzi od imienia
- * marginesem strony, w pustych miejscach między sekcjami przechodzi na skos
- * przez kolejne tytuły, a na końcu okrąża orbitę i podkreśla adres e-mail.
- *
- * Liczy się ją z prawdziwego położenia elementów, więc trzeba ją przeliczyć po
- * każdej zmianie układu (robi to sky.ts). Elementy są oznaczone w JSX-ie:
- *   data-trail="name | pitch | mail | orbit | project"
- *   data-trail-heading - tytuł, przez który smuga przelatuje
- *   data-trail-gap     - blok, POD którym jest puste miejsce przed tym tytułem
- */
+import { clamp, mix } from "../math";
+
+/** Trail path in document px. Marked in JSX: data-trail, data-trail-heading, data-trail-gap. */
 
 type Point = [x: number, y: number];
 type Box = { left: number; right: number; top: number; bottom: number };
@@ -18,33 +8,24 @@ type Box = { left: number; right: number; top: number; bottom: number };
 export type TrailPoint = {
   x: number;
   y: number;
-  /** Długość trasy od początku do tego punktu. */
   length: number;
-  /** Do jakiej wysokości strony trzeba przewinąć, żeby smuga tu doleciała. */
+  /** Scroll depth at which the trail reaches this point. */
   reach: number;
-  /** 0..1: jak bardzo smuga się tu zwęża (1 przy tytułach i pod adresem). */
   calm: number;
 };
 
-/** Przelot przez jeden tytuł; wartości to długości na trasie. */
 export type Gate = {
   heading: HTMLElement;
-  /** Tu zaczyna się cienka linia prowadząca do tytułu. */
   lineStart: number;
-  /** Smuga wchodzi w litery. */
   enter: number;
-  /** Smuga wychodzi z liter. */
   exit: number;
-  /** Punkty linii, do narysowania w SVG. */
   line: Point[];
 };
 
 export type Trail = {
   points: TrailPoint[];
   gates: Gate[];
-  /** Początek i koniec podkreślenia pod adresem e-mail. */
-  underline: [start: number, end: number];
-  end: number;
+  twoColumns: boolean;
 };
 
 const all = (selector: string) => [
@@ -61,10 +42,6 @@ const boxOf = (element: Element): Box => {
   };
 };
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.max(min, Math.min(max, value));
-
-/** Prosty „ołówek": pamięta, gdzie skończył, i dopisuje kolejne odcinki. */
 class Pen {
   points: Point[] = [];
 
@@ -92,7 +69,6 @@ class Pen {
     }
   }
 
-  /** W dół marginesem, lekko falując. */
   glide(x: number, top: number, bottom: number, sway: number) {
     const height = bottom - top;
     if (height <= 0) return;
@@ -133,8 +109,10 @@ export function buildTrail(): Trail | null {
 
   const width = innerWidth;
   const height = innerHeight;
-  const content = Math.min(1240, width - 2 * Math.max(width * 0.05, 20));
-  const margin = (width - content) / 2;
+  // Content width comes from CSS (--page, --gutter): measure the name's container
+  const margin = nameEl
+    .closest(".container-page")!
+    .getBoundingClientRect().left;
   const leftLane = Math.max(7, margin - Math.min(58, margin * 0.6));
   const rightLane = width - leftLane;
   const sway = Math.min(12, leftLane * 0.35);
@@ -142,7 +120,6 @@ export function buildTrail(): Trail | null {
 
   const pen = new Pen();
 
-  // Spod imienia na lewy margines
   const name = boxOf(nameEl);
   const start: Point = [
     name.left + (name.right - name.left) * 0.16,
@@ -157,7 +134,7 @@ export function buildTrail(): Trail | null {
     [leftLane, y],
   );
 
-  // Przez wszystkie tytuły po kolei
+  let woven = false;
   const passes = headings.map((heading, i) => {
     const box = boxOf(heading);
     const middle =
@@ -165,8 +142,8 @@ export function buildTrail(): Trail | null {
     let turn = Math.max(y, Math.min(boxOf(gaps[i]).bottom + 10, middle - 60));
     let toRight = x < width / 2;
 
-    // Przed „Inne projekty": dodatkowe przejście między dwoma dużymi projektami
-    if (i === 2 && projects.length > 1) {
+    if (!woven && projects.length > 1 && boxOf(projects[1]).bottom < box.top) {
+      woven = true;
       const top = boxOf(projects[0]).bottom;
       const bottom = boxOf(projects[1]).top;
       const space = bottom - top;
@@ -184,7 +161,6 @@ export function buildTrail(): Trail | null {
       toRight = !toRight;
     }
 
-    // Przed ostatnim tytułem zawsze wracamy na lewy margines
     if (i === headings.length - 1) {
       const old = x;
       const space = middle - turn;
@@ -201,7 +177,6 @@ export function buildTrail(): Trail | null {
       toRight = true;
     }
 
-    // Marginesem w dół, na skos do tytułu i prosto przez litery
     const enterX = toRight ? box.left - 6 : box.right + 6;
     const exitX = toRight ? box.right : box.left;
     pen.glide(x, y, turn, swayAt(x));
@@ -216,7 +191,6 @@ export function buildTrail(): Trail | null {
     pen.line([enterX, middle], [exitX, middle], 24);
     const exit = pen.last;
 
-    // Za tytułem na drugi margines (za ostatnim zaczyna się finał, niżej)
     if (i < headings.length - 1) {
       x = toRight ? rightLane : leftLane;
       y = middle + 76;
@@ -230,16 +204,17 @@ export function buildTrail(): Trail | null {
     return { heading, lead, enter, exit, end: [exitX, middle] as Point };
   });
 
+  // Contact layout comes from CSS, not from the window width
+  const twoColumns = getComputedStyle(mailEl.parentElement!).display === "grid";
   const [lineFrom, lineTo] = drawFinale(
     pen,
     passes[passes.length - 1].end,
     boxOf(mailEl),
     boxOf(orbitEl),
-    leftLane,
     rightLane,
+    twoColumns,
   );
 
-  // Długości i wysokości, przy których smuga ma dotrzeć do każdego punktu
   let length = 0;
   let reach = -Infinity;
   const bottom = document.documentElement.scrollHeight - height * 0.33;
@@ -247,7 +222,7 @@ export function buildTrail(): Trail | null {
     const [qx, qy] = pen.points[Math.max(0, i - 1)];
     const step = Math.hypot(px - qx, py - qy);
     length += step;
-    // Trasa czasem zawraca w górę, a przewijanie nie, więc `reach` tylko rośnie
+    // The path sometimes turns upward but scrolling doesn't, so `reach` only grows
     reach = Math.max(reach, Math.min(bottom, Math.max(py, reach + step * 0.2)));
     return { x: px, y: py, length, reach, calm: 0 };
   });
@@ -258,7 +233,7 @@ export function buildTrail(): Trail | null {
       p.calm = Math.max(p.calm, 1 - distance / fade);
     }
   };
-  const underline: Trail["underline"] = [
+  const underline: [start: number, end: number] = [
     points[lineFrom].length,
     points[lineTo].length,
   ];
@@ -281,17 +256,16 @@ export function buildTrail(): Trail | null {
     };
   });
 
-  return { points, gates, underline, end: length };
+  return { points, gates, twoColumns };
 }
 
-/** Finał przy kontakcie. Zwraca indeksy początku i końca podkreślenia adresu. */
 function drawFinale(
   pen: Pen,
   from: Point,
   mail: Box,
   orbit: Box,
-  leftLane: number,
   rightLane: number,
+  twoColumns: boolean,
 ): [number, number] {
   const [x, y] = from;
   const center: Point = [
@@ -301,7 +275,6 @@ function drawFinale(
   const [cx, cy] = center;
   const radius = (orbit.right - orbit.left) / 2;
   const lineY = mail.bottom - 1.5;
-  const twoColumns = innerWidth > 900;
 
   const underline = (startX: number, endX: number): [number, number] => {
     const first = pen.last;
@@ -310,7 +283,6 @@ function drawFinale(
   };
 
   if (twoColumns) {
-    // Dookoła orbity, a potem łukiem pod adres
     const reach = (cx - x) * 0.42;
     pen.curve(
       [x, y],
@@ -332,32 +304,20 @@ function drawFinale(
     return underline(startX, mail.left - 8);
   }
 
-  // Telefon: najpierw podkreślenie, potem orbita pod spodem
-  const startX = mail.right + 6;
-  const endX = mail.left - 2;
-  const halfway = (y + lineY) / 2;
+  // The address has bottom padding, so its text sits above the box center
+  const endX = Math.min(mail.right + 44, rightLane);
+  const endY = mail.top + (mail.bottom - mail.top) * 0.45;
+  const halfway = (y + endY) / 2;
   pen.curve([x, y], [rightLane, y], [rightLane, y + 10], [rightLane, halfway]);
   pen.curve(
     [rightLane, halfway],
-    [rightLane, lineY],
-    [rightLane - 4, lineY],
-    [startX, lineY],
+    [rightLane, endY],
+    [rightLane - 4, endY],
+    [endX, endY],
   );
-  const result = underline(startX, endX);
-  const join = onCircle(center, radius, 180);
-  const bend: Point = [leftLane, lineY + 44];
-  pen.curve([endX, lineY], [leftLane, lineY], [leftLane, lineY + 10], bend);
-  pen.curve(
-    bend,
-    [leftLane, (bend[1] + join[1]) / 2],
-    [join[0], join[1] - 70],
-    join,
-  );
-  pen.arc(center, radius, 180, -62);
-  return result;
+  return [pen.last - 12, pen.last];
 }
 
-/** Indeks pierwszego punktu, w którym `key` osiąga `value` (wyszukiwanie binarne). */
 function findIndex(
   points: TrailPoint[],
   key: "length" | "reach",
@@ -373,9 +333,6 @@ function findIndex(
   return low;
 }
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-
-/** Miejsce na trasie w podanej odległości od początku. */
 export function pointAt({ points }: Trail, length: number) {
   const i = Math.max(1, findIndex(points, "length", length));
   const a = points[i - 1];
@@ -388,12 +345,11 @@ export function pointAt({ points }: Trail, length: number) {
   };
 }
 
-/** Jak daleko ma dolecieć smuga, gdy „oko" patrzy na wysokość `y` dokumentu. */
-export function lengthAtScroll({ points, end }: Trail, y: number) {
+export function lengthAtScroll({ points }: Trail, y: number) {
   const i = Math.max(1, findIndex(points, "reach", y));
   const a = points[i - 1];
   const b = points[i];
-  if (i === points.length - 1 && y >= b.reach) return end;
+  if (i === points.length - 1 && y >= b.reach) return b.length;
   const t = clamp((y - a.reach) / (b.reach - a.reach || 1), 0, 1);
   return mix(a.length, b.length, t);
 }
