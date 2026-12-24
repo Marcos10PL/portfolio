@@ -1,47 +1,32 @@
-import {
-  faCodeFork,
-  faPalette,
-  faScrewdriverWrench,
-} from "@fortawesome/free-solid-svg-icons";
-import Skills, { SkillsHeader } from "../skills";
-import {
-  backEndSkills,
-  frontEndSkills,
-  links,
-  linksIds,
-  otherSkills,
-} from "@/data";
-import Section from "../section/section";
 import { useTranslations } from "next-intl";
+import { skillGroups } from "@/data/skills";
+import SkillOrbit from "../skills/skill-orbit";
+import TrailHeading from "../space/trail-heading";
 
-export default function SkillsSection() {
-  const t = useTranslations("nav");
-  const tRoot = useTranslations();
+export default function Skills() {
+  const t = useTranslations("skills");
 
   return (
-    <Section
-      id={links.skills.to}
-      header={t(links.skills.to)}
-      icon={links.skills.icon}
-      to={linksIds[2]}
-    >
-      <div className="flex flex-col items-center justify-center max-w-3xl mx-auto">
-        <div className="flex gap-10 justify-center w-full">
-          <SkillsHeader icon={faPalette} title="Frontend" color="orange-300" />
-          <SkillsHeader
-            icon={faScrewdriverWrench}
-            title="Backend"
-            color="indigo-300"
-          />
-          <SkillsHeader icon={faCodeFork} title={tRoot("skillsOther")} color="green-300" />
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 md:gap-3 justify-center">
-          <Skills skills={frontEndSkills} color="orange-300" />
-          <Skills skills={backEndSkills} color="indigo-300" />
-          <Skills skills={otherSkills} color="green-300" />
+    <section className="section section--full skills" id="skills">
+      <div className="container-page">
+        <TrailHeading align="right">{t("title")}</TrailHeading>
+        <div className="skills-groups" data-trail-gap>
+          {skillGroups.map(({ key, color, skills }, i) => (
+            <section
+              key={key}
+              className="skill-group"
+              style={{ "--accent": color }}
+            >
+              <SkillOrbit
+                label={t(`groups.${key}`)}
+                color={color}
+                skills={skills}
+                direction={i % 2 ? 1 : -1}
+              />
+            </section>
+          ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

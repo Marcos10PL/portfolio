@@ -1,0 +1,185 @@
+.experience {
+  display: grid;
+  grid-template: auto auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.experience .trail-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 0.875rem;
+}
+
+/* An h3 (for the outline) that looks like the small labels, not a title */
+.experience-label {
+  margin-bottom: 0.75rem;
+  font: 600 1.0625rem / 1.6 var(--font-body);
+}
+
+.experience-schools ul {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.experience-schools li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+}
+
+.experience-schools .bullet {
+  align-self: center;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  fill: var(--lavender);
+}
+
+.experience-schools span {
+  grid-column: 2 / -1;
+  color: var(--soft);
+}
+
+.experience-schools small {
+  color: var(--cyan);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.experience-extras {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1rem;
+  font-size: 0.96875rem;
+}
+
+.experience-extras div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.experience-extras dt {
+  color: var(--lavender);
+  font-weight: 600;
+}
+
+.experience-extras dt::after {
+  content: ":";
+}
+
+.experience-extras dd {
+  color: var(--soft);
+}
+
+.experience-years {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.125rem 3rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.experience-years div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.experience-years dt {
+  order: 2;
+  max-width: 34ch;
+  color: color-mix(in srgb, var(--lavender) 72%, #000);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.experience-years div + div dt {
+  color: color-mix(in srgb, var(--ink) 70%, #000);
+}
+
+.experience-years dd {
+  font: 400 clamp(3.625rem, 6.6vw, 5.75rem) / 0.95 var(--font-hand);
+  color: var(--lavender);
+}
+
+.experience-years div + div dd {
+  font-size: clamp(2.625rem, 4.4vw, 3.75rem);
+  color: var(--ink);
+}
+
+.experience-jobs {
+  grid-column: 2;
+  grid-row: 2 / 5;
+}
+
+.job {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.job + .job {
+  padding: 2.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+}
+
+.job-period {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.job-place {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-left: 0.875rem;
+  border-left: 1px solid var(--line);
+  color: var(--soft);
+}
+
+.job-place .icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+
+.job small {
+  color: var(--soft);
+  font-size: 0.96875rem;
+}
+
+@media (max-width: 51.25em) {
+  .experience {
+    grid-template: none / minmax(0, 1fr);
+  }
+
+  .experience-years {
+    gap: 1.125rem 2.5rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .experience-jobs {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 1.25rem;
+  }
+
+  .experience-schools {
+    order: 1;
+    margin-top: 1.5rem;
+  }
+
+  .job {
+    padding-bottom: 1.625rem;
+  }
+
+  .job + .job {
+    padding-top: 1.625rem;
+  }
+}

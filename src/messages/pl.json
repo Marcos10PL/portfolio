@@ -1,76 +1,168 @@
 {
-  "nav": {
-    "about": "O mnie",
-    "skills": "Umiejętności",
-    "projects": "Projekty",
-    "contact": "Kontakt"
+  "meta": {
+    "title": "Marek Kramarczyk – Fullstack Developer",
+    "description": "Fullstack developer – tworzę aplikacje webowe w Nuxt, Vue, Next.js i NestJS – od interfejsu, przez backend, po wdrożenie. Doświadczenie, projekty, kontakt."
   },
-  "sections": {
-    "aboutMe": "Fullstack Developer i student informatyki (IV rok) z blisko półtorarocznym doświadczeniem komercyjnym. Buduję aplikacje webowe od interfejsu po backend i wdrożenie. Po godzinach rozwijam własne projekty, w tym pracę inżynierską.",
-    "experience": {
-      "crococode": {
-        "company": "CrocoCode (zdalnie)",
-        "period": "paź 2025 - obecnie",
-        "description": "Tworzenie portalu aukcyjnego, marketplace, systemu rezerwacji i paneli administracyjnych, od interfejsu po backend i wdrożenie.",
-        "details": "Integracje płatności (Stripe, imoje, Wise), kolejki zadań, role i uprawnienia."
+  "nav": {
+    "experience": "Doświadczenie",
+    "projects": "Projekty",
+    "skills": "Umiejętności",
+    "contact": "Kontakt",
+    "switchTo": "English",
+    "skip": "Przejdź do treści",
+    "home": "Marek Kramarczyk – początek strony"
+  },
+  "home": {
+    "role": "Fullstack Developer",
+    "experience": "Ponad półtora roku doświadczenia komercyjnego",
+    "projects": "Własne projekty, od interfejsu po backend i wdrożenie",
+    "contact": "Kontakt",
+    "stack": "Ulubiony stack"
+  },
+  "experience": {
+    "title": "Doświadczenie",
+    "bio": "Tworzę aplikacje webowe od interfejsu, przez backend i bazę danych, aż po wdrożenie. Komercyjnie pracuję głównie w Nuxt i Nest.js, a po godzinach rozwijam własne projekty.",
+    "schoolsTitle": "Wykształcenie",
+    "extras": {
+      "languages": "Języki",
+      "languagesValue": "polski (ojczysty), angielski (B2)"
+    },
+    "schools": {
+      "university": {
+        "degree": "Informatyka, studia inż.",
+        "school": "Uniwersytet Śląski w Katowicach"
       },
-      "biznesport": {
-        "company": "BiznesPort (zdalnie)",
-        "period": "maj 2025 - wrz 2025",
-        "description": "Rozwój dużego portalu społecznościowego: tworzenie komponentów interfejsu na podstawie projektów w Figmie, rozwój endpointów REST API i integracja płatności Stripe.",
-        "details": "3-miesięczny staż i miesiąc pracy. Współpraca zakończona rekomendacją CEO."
+      "technikum": {
+        "degree": "Technik informatyk",
+        "school": "PZ2SOMSIT w Oświęcimiu"
       }
     },
-    "projects": {
-      "your-movies": {
-        "name": "Your Movies",
-        "description": "Moja pierwsza aplikacja napisana w Next.js. Służy do wyszukiwania filmów i seriali. Pozwala sprawdzać informacje o tytułach i śledzić premiery kinowe. Komunikuje się z TMDB API."
+    "years": "{years, plural, one {#+ rok} few {#+ lata} many {#+ lat} other {#+ roku}}",
+    "commercial": {
+      "label": "pracy komercyjnej"
+    },
+    "total": {
+      "label": "programowania"
+    },
+    "jobs": {
+      "crococode": {
+        "period": "paź 2025 – obecnie",
+        "place": "zdalnie",
+        "description": "Współtworzę duże aplikacje, m.in. portal aukcyjny, platformę marketplace e-commerce, system rezerwacji, portal z obiektami MICE dla firm, panele administracyjne i systemy integracyjne. Wdrażam systemy płatności (Stripe, imoje i Wise) wraz z obsługą webhooków, buduję systemy ról i uprawnień oraz kolejki zadań. Piszę testy jednostkowe i integracyjne oraz robię code review."
       },
-      "money-mate-v2": {
-        "name": "MoneyMate v2",
-        "description": "Przepisana na Nuxt.js wersja aplikacji MoneyMate (pierwotnie napisana w Next.js). Rozszerzona o możliwość dodawania własnych kategorii oraz kont. Oparta o API w Laravelu."
-      },
-      "weather-app": {
-        "name": "WeatherApp",
-        "description": "Mój pierwszy projekt w Vue.js - aplikacja pogodowa, która wyświetla 5-dniową prognozę pogody dla wybranego miasta. Korzysta z GSAP. Komunikuje się z  OpenWeatherMap API."
-      },
-      "games": {
-        "name": "Gry",
-        "description": "Strona z kilkoma grami, zawiera Kółko i Krzyżyk, Memory, Wisielca oraz Papier - Kamień - Nożyce. Każda z gier posiada różne tryby. Jeden z pierwszych projektów w React.js."
-      },
-      "mini-apps": {
-        "name": "Mini aplikacje",
-        "description": "Strona internetowa z zegarem, prognozą pogody i stoperem. Strona korzysta z prostego API umożliwiającego pobranie aktualnej pogody."
+      "biznesport": {
+        "period": "maj – wrz 2025",
+        "place": "zdalnie",
+        "description": "Rozwijałem komercyjny portal społecznościowy podczas trzymiesięcznego stażu i miesiąca pracy. Tworzyłem funkcjonalności i komponenty interfejsu na podstawie projektów w Figmie, budowałem endpointy REST API, integrowałem płatności Stripe i ręcznie testowałem wdrażane funkcje. Współpracę zakończyłem z rekomendacją CEO."
+      }
+    }
+  },
+  "projects": {
+    "title": "Własne projekty",
+    "note": "Dane prezentowane na zrzutach ekranu są fikcyjne.",
+    "others": "Inne projekty",
+    "more": "Więcej na GitHubie",
+    "code": "Kod",
+    "live": "Strona",
+    "liveOf": "Strona projektu: {name}",
+    "codeOf": "Kod na GitHubie: {name}",
+    "enlarge": "Powiększ: {name}",
+    "previous": "Poprzedni projekt",
+    "next": "Następny projekt",
+    "previousShot": "Poprzednie zdjęcie",
+    "nextShot": "Następne zdjęcie",
+    "close": "Zamknij",
+    "items": {
+      "plan-node": {
+        "name": "PlanNode",
+        "description": "Moja praca inżynierska – system do zarządzania projektami i koordynacji pracy zespołu w czasie rzeczywistym. Pozwala organizować zadania na liście i tablicy Kanban, zapraszać członków i nadawać im odpowiednie role oraz śledzić postęp prac. Oferuje też historię zmian, komentarze do zadań i powiadomienia.",
+        "shots": {
+          "board": "Tablica Kanban",
+          "task": "Edycja zadania",
+          "activity": "Historia zmian i komentarze",
+          "projects": "Postęp projektów",
+          "team": "Zespół i role"
+        }
       },
       "my-money": {
-        "name": "MyMoney v1",
-        "description": "Dashboard do zarządzania finansami dostosowany do własnych potrzeb, stworzony w Nuxt.js z API opartym na Drizzle ORM i PostgreSQL. Własny serwer MCP pozwala dodawać transakcje z poziomu asystenta AI."
+        "name": "MyMoney",
+        "description": "Aplikacja do finansów osobistych zrobiona pod własne potrzeby – konta, transakcje, pożyczki, inwestycje i analizy. Ponadto własny serwer MCP, który pozwala dodawać transakcje z poziomu asystenta AI.",
+        "shots": {
+          "dashboard": "Pulpit z majątkiem netto",
+          "analysis": "Analiza miesięczna",
+          "transactions": "Transakcje",
+          "portfolio": "Portfel z celami",
+          "assets": "Aktywa"
+        }
       },
       "roulette": {
         "name": "Ruletka",
-        "description": "Gra w ruletkę z trójwymiarowym kołem, w wersji europejskiej i amerykańskiej. Lokalnie zapisuje statystyki sesji i historię rund oraz ma posiada różne tryby. Napisana w Vue.js z Three.js i GSAP."
-      },
-      "plan-node": {
-        "name": "PlanNode",
-        "description": "Praca inżynierska (wciąż rozwijana) - aplikacja do zarządzania projektami i zadaniami z systemem workspace'ów i zapraszania członków zespołu. Tworzona w Next.js z Supabase."
+        "description": "Ruletka 3D z różnymi trybami, statystykami i rankingiem.",
+        "shots": {
+          "game": "Gra ze statystykami sesji",
+          "start": "Ekran startowy",
+          "table": "Stół z zakładami",
+          "modes": "Tryby gry"
+        }
       },
       "next-job": {
         "name": "NextJOB",
-        "description": "Portal z ofertami pracy — umożliwia przeglądanie, filtrowanie i zarządzanie ogłoszeniami oraz aplikowanie na wybrane pozycje. Wykorzystuje Spring Boot REST API oraz Nuxt.js."
+        "description": "Portal pracy z wyszukiwarką ofert dla kandydatów i panelem dla pracodawców.",
+        "shots": {
+          "offers": "Oferty z filtrami",
+          "details": "Szczegóły oferty",
+          "post": "Dodawanie oferty",
+          "company": "Profil firmy"
+        }
       },
       "here-i-am": {
         "name": "Here I Am",
-        "description": "Mobilna aplikacja z algorytmem do wykrywania odgłosów klaskania - system wydaje alarm, który użytkownik może dodatkowo dostosować. Napisana w React Native w połączeniu z Expo."
-      },
-      "website": "strona",
-      "code": "kod",
-      "moreOnMyGitHub": "Więcej na moim GitHubie"
+        "description": "Aplikacja mobilna, która po klaśnięciu włącza alarm, żeby łatwo znaleźć telefon.",
+        "shots": {
+          "screens": "Trzy ekrany aplikacji"
+        }
+      }
+    },
+    "gallery": "Galeria: {name}"
+  },
+  "skills": {
+    "title": "Umiejętności",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "other": "Inne"
     }
   },
-  "skillsOther": "Inne",
-  "meta": {
-    "title": "Marek Kramarczyk - Fullstack Developer",
-    "description": "Marek Kramarczyk - Fullstack Developer. Doświadczenie, umiejętności, projekty i kontakt."
+  "contact": {
+    "title": "Porozmawiajmy",
+    "text": "Jestem otwarty na propozycje i chętnie porozmawiam o ciekawych projektach i możliwościach współpracy.",
+    "write": "Napisz maila",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "copyFailed": "Zaznacz adres",
+    "copyLabel": "Kopiuj adres e-mail",
+    "copiedStatus": "Skopiowano adres e-mail",
+    "copyFailedStatus": "Nie udało się skopiować – zaznacz adres ręcznie"
   },
-  "footer": "Wszelkie prawa zastrzeżone"
+  "motion": {
+    "pause": "Zatrzymaj animacje",
+    "resume": "Wznów animacje"
+  },
+  "links": {
+    "newTab": "(otwiera się w nowej karcie)"
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony",
+    "text": "Ten adres nigdzie nie prowadzi. Może link jest nieaktualny albo zawiera literówkę.",
+    "home": "Wróć na stronę główną"
+  },
+  "error": {
+    "title": "Coś poszło nie tak",
+    "text": "Strona napotkała błąd. Spróbuj ponownie albo odśwież stronę.",
+    "retry": "Spróbuj ponownie"
+  },
+  "belt": {
+    "previous": "Poprzednie umiejętności: {group}",
+    "next": "Następne umiejętności: {group}"
+  }
 }

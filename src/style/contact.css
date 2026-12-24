@@ -1,0 +1,324 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--footer-space));
+  padding-bottom: 0;
+  overflow-x: clip;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  align-items: start;
+  justify-items: start;
+  margin-block: auto;
+  padding-bottom: 2.125rem;
+}
+
+.contact-grid > * {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+}
+
+.contact .trail-heading {
+  grid-row: 2;
+}
+
+.contact-text {
+  grid-row: 3;
+  max-width: 36ch;
+  margin-top: 1.625rem;
+  font-size: 1.1875rem;
+}
+
+.contact-mail {
+  grid-row: 4;
+  display: inline-block;
+  margin-top: 1.375rem;
+  padding-bottom: 0.5rem;
+  color: var(--lavender);
+  font: 400 clamp(1.875rem, 4.2vw, 3.5rem) / 1.15 var(--font-hand);
+  overflow-wrap: anywhere;
+  transition:
+    color 0.25s,
+    text-shadow 0.25s;
+}
+
+.contact-mail:is(:hover, :focus-visible) {
+  color: #fff;
+  text-shadow: 0 0 26px var(--violet);
+}
+
+.contact-mail.is-reached {
+  animation: mail-flash 1.4s ease-out;
+}
+
+@keyframes mail-flash {
+  20% {
+    color: #fff;
+    text-shadow: 0 0 26px var(--violet);
+  }
+}
+
+/* --footer-space: the footer's whole height, so contact + footer fill one screen */
+:root {
+  --footer-bottom: clamp(4.5rem, 10vw, 8.75rem);
+  --footer-space: calc(1.75rem + 1.5rem + var(--footer-bottom));
+}
+
+.site-footer {
+  padding: 1.75rem max(var(--gutter), calc((100% - var(--page)) / 2))
+    var(--footer-bottom);
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Sizes are multiples of --u; lib/space/trail.ts reads the outer ring radius */
+
+.contact-orbit {
+  --u: clamp(0.6px, min(100vw / 1383, 100vh / 800), 1.1px);
+  --sun: calc(100 * var(--u));
+  --near: calc(152 * var(--u));
+  --far: calc(245 * var(--u));
+  --near-disc: max(54px, calc(64 * var(--u)));
+  --far-disc: max(46px, calc(50 * var(--u)));
+  position: relative;
+  z-index: auto;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  justify-self: end;
+  width: calc(2 * var(--far) + var(--far-disc));
+  aspect-ratio: 1;
+  margin-right: 6px;
+  pointer-events: none;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(2 * var(--radius));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1.5px solid #c9b3ff66;
+  border-radius: 50%;
+}
+
+.orbit-ring--near {
+  --radius: var(--near);
+}
+
+.orbit-ring--far {
+  --radius: var(--far);
+  border-color: color-mix(in srgb, var(--violet-light) 40%, transparent);
+  pointer-events: auto;
+}
+
+/* The button counter-rotates, so the icon and label stay upright */
+.orbit-arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  rotate: var(--start);
+  animation: orbit var(--lap) linear infinite;
+}
+
+.orbit-arm--near {
+  --radius: var(--near);
+  --disc-size: var(--near-disc);
+  --lap: 70s;
+}
+
+.orbit-arm--far {
+  --radius: var(--far);
+  --disc-size: var(--far-disc);
+  --lap: 130s;
+}
+
+.orbit-arm > * {
+  translate: var(--radius) 0;
+  rotate: calc(-1 * var(--start));
+  animation: orbit-upright var(--lap) linear infinite;
+}
+
+.contact-orbit:is(:hover, :focus-within, :not(.is-visible))
+  :is(.orbit-arm, .orbit-arm > *) {
+  animation-play-state: paused;
+}
+
+@keyframes orbit {
+  from {
+    rotate: var(--start);
+  }
+  to {
+    rotate: calc(var(--start) + 360deg);
+  }
+}
+
+@keyframes orbit-upright {
+  from {
+    rotate: calc(-1 * var(--start));
+  }
+  to {
+    rotate: calc(-1 * var(--start) - 360deg);
+  }
+}
+
+.orbit-item {
+  position: absolute;
+  left: calc(var(--disc-size) / -2);
+  top: calc(var(--disc-size) / -2);
+  display: block;
+  width: var(--disc-size);
+  height: var(--disc-size);
+  border-radius: 50%;
+  white-space: nowrap;
+  cursor: var(--cursor-link);
+  pointer-events: auto;
+}
+
+.orbit-item i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--disc);
+  color: var(--accent);
+  box-shadow:
+    0 0 28px -4px var(--accent),
+    inset 0 0 14px -6px var(--accent);
+  transition:
+    scale 0.3s var(--spring),
+    box-shadow 0.3s;
+}
+
+.orbit-item .icon {
+  width: 42%;
+  height: 42%;
+}
+
+.orbit-item--copy {
+  --disc-size: calc(var(--far-disc) * 0.85);
+}
+
+.orbit-item--copy .icon {
+  width: 38%;
+  height: 38%;
+}
+
+.orbit-item:hover i {
+  scale: 1.14;
+  box-shadow: 0 0 46px 0 var(--accent);
+}
+
+.orbit-item b {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.4375rem);
+  translate: -50% 0;
+  font-size: 1rem;
+  font-weight: 600;
+  filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000)
+    drop-shadow(0 0 4px #000);
+}
+
+/* After .orbit-item b (same specificity) */
+.orbit-item--copy b {
+  top: calc(100% + 0.0625rem);
+}
+
+/* Disc and label are centered together, so the disc moves up by half the label height */
+.orbit-item--sun {
+  --disc-size: var(--sun);
+  --sun-label: 2.25rem;
+  left: calc(50% - var(--sun) / 2);
+  top: calc(50% - var(--sun) / 2 - var(--sun-label) / 2);
+}
+
+.orbit-item--sun i {
+  border: 0;
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 0 80px var(--violet);
+}
+
+.orbit-item--sun:hover i {
+  box-shadow: 0 0 120px 10px var(--violet);
+}
+
+.orbit-item--sun b {
+  font-size: 1.25rem;
+}
+
+.orbit-item.is-copied {
+  --accent: #4ade9f !important;
+}
+
+.orbit-item.is-copied .icon {
+  animation: pop 0.4s var(--spring);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-30deg);
+  }
+}
+
+@media (max-height: 50em) and (min-width: 51.3125em) {
+  :root {
+    --footer-bottom: 1.75rem;
+  }
+
+  .contact {
+    padding-top: 6.5rem;
+  }
+
+  .contact-text {
+    margin-top: 0.875rem;
+  }
+
+  .contact-mail {
+    margin-top: 0.875rem;
+  }
+}
+
+@media (max-width: 56.25em) {
+  .contact-grid {
+    display: block;
+  }
+
+  .contact-text {
+    margin-top: 1.25rem;
+  }
+
+  .contact-orbit {
+    /* 410, not 390: the far ring's labels stay on a 320px screen */
+    --u: min(100vw / 410, 1.25px);
+    --sun: calc(84 * var(--u));
+    --near: calc(98 * var(--u));
+    --far: calc(150 * var(--u));
+    --near-disc: calc(50 * var(--u));
+    --far-disc: calc(44 * var(--u));
+    margin: 34px auto 40px;
+  }
+
+  .orbit-item b {
+    font-size: 0.90625rem;
+  }
+
+  .orbit-item--sun {
+    --sun-label: 1.875rem;
+  }
+
+  .orbit-item--sun b {
+    font-size: 1rem;
+  }
+}

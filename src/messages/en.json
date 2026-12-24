@@ -1,72 +1,168 @@
 {
-  "nav": {
-    "about": "About Me",
-    "skills": "Skills",
-    "projects": "Projects",
-    "contact": "Contact"
+  "meta": {
+    "title": "Marek Kramarczyk – Fullstack Developer",
+    "description": "Fullstack developer – I build web apps with Nuxt, Vue, Next.js and NestJS – from the UI through the backend to deployment. Experience, projects, contact."
   },
-  "sections": {
-    "aboutMe": "Fullstack Developer and computer science student (4th year) with almost a year and a half of commercial experience. I build web applications from the interface to the backend and deployment. After hours I develop my own projects, including my engineering thesis.",
-    "experience": {
-      "crococode": {
-        "company": "CrocoCode (remote)",
-        "period": "Oct 2025 - present",
-        "description": "Building an auction portal, marketplace, booking system and admin dashboards, from the interface to the backend and deployment.",
-        "details": "Payment integrations (Stripe, imoje, Wise), job queues, roles and permissions."
+  "nav": {
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "switchTo": "Polski",
+    "skip": "Skip to content",
+    "home": "Marek Kramarczyk – back to top"
+  },
+  "home": {
+    "role": "Fullstack Developer",
+    "experience": "Over a year and a half of commercial experience",
+    "projects": "My own projects, from the interface to the backend and deployment",
+    "contact": "Contact",
+    "stack": "Favourite stack"
+  },
+  "experience": {
+    "title": "Experience",
+    "bio": "I build web applications from the interface, through the backend and database, all the way to deployment. Commercially I work mostly with Nuxt and Nest.js, and after hours I develop my own projects.",
+    "schoolsTitle": "Education",
+    "extras": {
+      "languages": "Languages",
+      "languagesValue": "Polish (native), English (B2)"
+    },
+    "schools": {
+      "university": {
+        "degree": "Computer Science, BEng",
+        "school": "University of Silesia, Katowice"
       },
-      "biznesport": {
-        "company": "BiznesPort (remote)",
-        "period": "May 2025 - Sep 2025",
-        "description": "Development of a large social portal: building UI components based on Figma designs, developing REST API endpoints and integrating Stripe payments.",
-        "details": "3-month internship and one month of employment. The collaboration ended with a recommendation from the CEO."
+      "technikum": {
+        "degree": "IT technician",
+        "school": "PZ2SOMSIT, Oświęcim"
       }
     },
-    "projects": {
-      "your-movies": {
-        "name": "Your Movies",
-        "description": "My first application written in Next.js. Used for searching movies and TV shows. Allows checking information about titles and tracking cinema premieres. Communicates with the TMDB API."
+    "years": "{years, plural, one {#+ year} other {#+ years}}",
+    "commercial": {
+      "label": "of commercial work"
+    },
+    "total": {
+      "label": "of programming"
+    },
+    "jobs": {
+      "crococode": {
+        "period": "Oct 2025 – present",
+        "place": "remote",
+        "description": "I co-build large applications, including an auction portal, an e-commerce marketplace, a booking system, a MICE venue portal for companies, admin dashboards and integration systems. I implement Stripe, imoje and Wise payment systems with webhook handling and build role and permission systems as well as job queues. I write unit and integration tests and do code reviews."
       },
-      "money-mate-v2": {
-        "name": "MoneyMate v2",
-        "description": "The second version of MoneyMate with a frontend written in Nuxt.js. Extended with the ability to add custom categories and accounts. Based on the same Laravel API."
-      },
-      "weather-app": {
-        "name": "WeatherApp",
-        "description": "My first Vue.js project - a weather app that displays a 5-day forecast for a selected city. Uses GSAP animations. Communicates with the OpenWeatherMap API."
-      },
-      "games": {
-        "name": "Games",
-        "description": "A website with several games including Tic Tac Toe, Memory, Hangman and Rock–Paper–Scissors. Each game has different modes. One of the first projects in React.js."
+      "biznesport": {
+        "period": "May – Sep 2025",
+        "place": "remote",
+        "description": "I developed a commercial social portal during a three-month internship and a month of employment. I built features and UI components from Figma designs, built REST API endpoints, integrated Stripe payments and manually tested the features being shipped. I left with a recommendation from the CEO."
+      }
+    }
+  },
+  "projects": {
+    "title": "Personal projects",
+    "note": "The data shown in the screenshots is fictional.",
+    "others": "Other projects",
+    "more": "More on my GitHub",
+    "code": "Code",
+    "live": "Website",
+    "liveOf": "Project website: {name}",
+    "codeOf": "Code on GitHub: {name}",
+    "enlarge": "Enlarge: {name}",
+    "previous": "Previous project",
+    "next": "Next project",
+    "previousShot": "Previous screenshot",
+    "nextShot": "Next screenshot",
+    "close": "Close",
+    "items": {
+      "plan-node": {
+        "name": "PlanNode",
+        "description": "My engineering thesis: a system for managing projects and coordinating team work in real time. It lets you organise tasks in a list and on a Kanban board, invite members and give them suitable roles, and track progress. It also has a change history, task comments and notifications.",
+        "shots": {
+          "board": "Kanban board",
+          "task": "Editing a task",
+          "activity": "Change history and comments",
+          "projects": "Project progress",
+          "team": "Team and roles"
+        }
       },
       "my-money": {
-        "name": "MyMoney v1",
-        "description": "A finance management dashboard in Nuxt.js with an API built on Drizzle ORM and PostgreSQL. Its own MCP server lets you add transactions from an AI assistant."
+        "name": "MyMoney",
+        "description": "Personal finance built for my own needs: accounts, transactions, loans, investments and a monthly savings analysis. Its own MCP server lets me add transactions from an AI assistant.",
+        "shots": {
+          "dashboard": "Net worth dashboard",
+          "analysis": "Monthly analysis",
+          "transactions": "Transactions",
+          "portfolio": "Portfolio with targets",
+          "assets": "Assets"
+        }
       },
       "roulette": {
         "name": "Roulette",
-        "description": "A roulette game with a three-dimensional wheel, available in European and American versions. Session statistics and round history are saved locally, and the game offers different modes. Built with Vue.js, Three.js and GSAP."
-      },
-      "plan-node": {
-        "name": "PlanNode",
-        "description": "Engineering thesis (still in development) - a project and task management app with a workspace system and team member invitations. Built in Next.js with Supabase."
+        "description": "3D roulette with several game modes, stats and a leaderboard.",
+        "shots": {
+          "game": "Game with session statistics",
+          "start": "Start screen",
+          "table": "Betting table",
+          "modes": "Game modes"
+        }
       },
       "next-job": {
         "name": "NextJOB",
-        "description": "A job listings portal - browse, filter and manage job offers, and apply for selected positions. Uses Spring Boot REST API and Nuxt.js."
+        "description": "A job board with offer search for candidates and a dashboard for employers.",
+        "shots": {
+          "offers": "Listings with filters",
+          "details": "Listing details",
+          "post": "Posting a listing",
+          "company": "Company profile"
+        }
       },
       "here-i-am": {
         "name": "Here I Am",
-        "description": "A mobile app with an algorithm for detecting clapping sounds - the system triggers an alarm that the user can customize. Written in React Native with Expo."
-      },
-      "website": "website",
-      "code": "code",
-      "moreOnMyGitHub": "More on my GitHub"
+        "description": "A mobile app that sounds an alarm when you clap, so the phone is easy to find.",
+        "shots": {
+          "screens": "Three app screens"
+        }
+      }
+    },
+    "gallery": "Gallery: {name}"
+  },
+  "skills": {
+    "title": "Skills",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "other": "Other"
     }
   },
-  "skillsOther": "Other",
-  "meta": {
-    "title": "Marek Kramarczyk - Fullstack Developer",
-    "description": "Marek Kramarczyk - Fullstack Developer. Experience, skills, projects and contact."
+  "contact": {
+    "title": "Let's talk",
+    "text": "I'm open to offers and always happy to talk about interesting projects.",
+    "write": "Send an e-mail",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Select the address",
+    "copyLabel": "Copy email address",
+    "copiedStatus": "Email address copied",
+    "copyFailedStatus": "Couldn't copy – select the address by hand"
   },
-  "footer": "All rights reserved"
+  "motion": {
+    "pause": "Pause animations",
+    "resume": "Resume animations"
+  },
+  "links": {
+    "newTab": "(opens in a new tab)"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address doesn't lead anywhere. The link may be outdated or contain a typo.",
+    "home": "Back to the home page"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "The page ran into an error. Try again or reload the page.",
+    "retry": "Try again"
+  },
+  "belt": {
+    "previous": "Previous skills: {group}",
+    "next": "Next skills: {group}"
+  }
 }

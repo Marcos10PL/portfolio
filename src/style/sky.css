@@ -1,0 +1,139 @@
+.sky-stars {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -2;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Clips its layers, so none of them can widen the page */
+.sky-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-frame--top {
+  z-index: 2;
+}
+
+.sky {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.sky-wires {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sky-wires path {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+
+.sky-lead {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: #fff;
+  clip-path: polygon(
+    50% 0,
+    56% 44%,
+    100% 50%,
+    56% 56%,
+    50% 100%,
+    44% 56%,
+    0 50%,
+    44% 44%
+  );
+}
+
+.trail-heading {
+  --from: 90deg;
+  --lit: 120%;
+  width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin: 0 -0.06em -0.2em;
+  padding: 0.04em 0.06em 0.24em;
+  position: relative;
+  font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+  color: transparent; /* the real text keeps layout and accessibility; pseudos paint it */
+}
+
+/* --lit changes every frame, so only the gradient repaints, not the filters */
+.trail-heading::before,
+.trail-heading::after {
+  content: attr(data-text); /* for engines without the alt text syntax below */
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  pointer-events: none;
+}
+
+.trail-heading::before {
+  color: #000;
+  filter: drop-shadow(0 0 2.5px #000) drop-shadow(0 0 2.5px #000)
+    drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000);
+  will-change: transform;
+}
+
+.trail-heading::after {
+  background:
+    linear-gradient(
+      var(--from),
+      #0000 calc(var(--lit) - 34%),
+      #fff calc(var(--lit) - 12%),
+      #a5f0ff var(--lit),
+      #7a6e9e calc(var(--lit) + 5%)
+    ),
+    linear-gradient(var(--from), var(--violet-light), var(--ink) 55%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.trail-heading--from-right {
+  --from: 270deg;
+}
+
+.trail-heading--right {
+  margin-left: auto;
+}
+
+.trail-heading--center {
+  margin: clamp(4.5rem, 9vw, 7.5rem) auto 0.5rem;
+  font-size: clamp(2.125rem, 3.8vw, 3.125rem);
+}
+
+[data-revealing] [data-reveal]:not(.is-shown) {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+[data-reveal].is-showing {
+  transition:
+    opacity 0.7s ease-out,
+    translate 0.8s var(--ease-out);
+}
+
+[data-measuring] [data-reveal] {
+  translate: none !important;
+}
