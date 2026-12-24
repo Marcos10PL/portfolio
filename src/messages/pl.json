@@ -109,7 +109,10 @@
         "name": "NextJOB",
         "description": "Portal pracy z wyszukiwarką ofert dla kandydatów i panelem dla pracodawców.",
         "shots": {
-          "offers": "Oferty z filtrami"
+          "offers": "Oferty z filtrami",
+          "details": "Szczegóły oferty",
+          "post": "Dodawanie oferty",
+          "company": "Profil firmy"
         }
       },
       "here-i-am": {

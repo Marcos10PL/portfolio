@@ -16,6 +16,9 @@ import rouletteStart from "@/images/projects/roulette-start.jpg";
 import rouletteTable from "@/images/projects/roulette-table.jpg";
 import rouletteModes from "@/images/projects/roulette-modes.jpg";
 import nextJob from "@/images/projects/next-job.jpg";
+import nextJobDetails from "@/images/projects/next-job-details.jpg";
+import nextJobPost from "@/images/projects/next-job-post.jpg";
+import nextJobCompany from "@/images/projects/next-job-company.jpg";
 import hereIAm from "@/images/projects/here-i-am.jpg";
 
 type Shot = { key: string; image: StaticImageData };
@@ -77,7 +80,12 @@ export const otherProjects: Project[] = [
     id: "next-job",
     repo: repo("NextJOB"),
     stack: "Nuxt, Nuxt UI, Spring Boot, Spring Security, JWT, PostgreSQL",
-    shots: [{ key: "offers", image: nextJob }],
+    shots: [
+      { key: "offers", image: nextJob },
+      { key: "details", image: nextJobDetails },
+      { key: "post", image: nextJobPost },
+      { key: "company", image: nextJobCompany },
+    ],
   },
   {
     id: "here-i-am",

@@ -109,7 +109,10 @@
         "name": "NextJOB",
         "description": "A job board with offer search for candidates and a dashboard for employers.",
         "shots": {
-          "offers": "Listings with filters"
+          "offers": "Listings with filters",
+          "details": "Listing details",
+          "post": "Posting a listing",
+          "company": "Company profile"
         }
       },
       "here-i-am": {
