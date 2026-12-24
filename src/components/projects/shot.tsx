@@ -1,11 +1,25 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/data/projects";
 import { useGallery } from "./gallery";
 import { isStill } from "@/lib/motion";
+
+const QUALITY = 90;
+
+export function preloadShot(image: StaticImageData, sizes: string) {
+  const { srcSet = "" } = getImageProps({
+    src: image,
+    alt: "",
+    sizes,
+    quality: QUALITY,
+  }).props;
+  const preload = new window.Image();
+  preload.sizes = sizes;
+  preload.srcset = srcSet;
+}
 
 type Props = {
   project: Project;
@@ -49,7 +63,7 @@ export default function Shot({ project, sizes, onClick, tabIndex }: Props) {
         src={shots[index].image}
         alt={alt}
         sizes={sizes}
-        quality={90}
+        quality={QUALITY}
       />
     </button>
   );

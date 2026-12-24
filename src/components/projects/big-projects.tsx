@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import type { PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import type { Project } from "@/data/projects";
 import CodeLink from "./code-link";
 import { useGallery } from "./gallery";
-import Shot from "./shot";
+import Shot, { preloadShot } from "./shot";
 import { isStill } from "@/lib/motion";
 
 let frame = 0;
@@ -50,22 +50,41 @@ export default function BigProjects({ projects }: { projects: Project[] }) {
       onPointerLeave={untilt}
       data-trail-gap
     >
-      {projects.map((project) => (
+      {projects.map(project => (
         <BigProject key={project.id} project={project} />
       ))}
     </div>
   );
 }
 
+const SHOT_SIZES = "(max-width: 900px) 90vw, 800px";
+
 function BigProject({ project }: { project: Project }) {
   const t = useTranslations("projects");
   const { selected, select } = useGallery();
   const { id, stack, shots } = project;
+  const article = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const connection = (navigator as { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        for (const { image } of shots) preloadShot(image, SHOT_SIZES);
+      },
+      { rootMargin: "100% 0px" },
+    );
+    near.observe(article.current!);
+    return () => near.disconnect();
+  }, [shots]);
 
   return (
-    <article className="big-project" id={id} data-trail="project">
+    <article ref={article} className="big-project" id={id} data-trail="project">
       <div className="big-project-window">
-        <Shot project={project} sizes="(max-width: 900px) 90vw, 800px" />
+        <Shot project={project} sizes={SHOT_SIZES} />
         <div className="thumbs">
           {shots.map(({ key, image }, index) => (
             <button
